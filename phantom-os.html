@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>PhantomOS v2 — Full Stack Sovereign Mobile OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   PHANTOMOS v2  ·  DESIGN SYSTEM
+   Aesthetic: Sovereign Intelligence · Cipher Dark · Quantum Precision
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  /* Core Palette */
+  --void:         #020408;
+  --abyss:        #040810;
+  --deep:         #070d18;
+  --surface:      #0a1220;
+  --elevated:     #0f1a2e;
+  --glass:        rgba(10,18,32,0.85);
+  --glass-hi:     rgba(15,26,46,0.9);
+
+  /* Accent System */
+  --cipher:       #00e8c0;
+  --cipher-dim:   rgba(0,232,192,0.12);
+  --cipher-glow:  rgba(0,232,192,0.5);
+  --cipher-mid:   rgba(0,232,192,0.35);
+
+  --amber:        #f7b731;
+  --amber-dim:    rgba(247,183,49,0.12);
+  --amber-glow:   rgba(247,183,49,0.45);
+
+  --plasma:       #ff3c6e;
+  --plasma-dim:   rgba(255,60,110,0.12);
+
+  --violet:       #7c3aed;
+  --violet-hi:    #9d5df0;
+  --violet-dim:   rgba(124,58,237,0.15);
+
+  --green:        #10b981;
+  --green-dim:    rgba(16,185,129,0.12);
+
+  --blue:         #3b82f6;
+  --blue-dim:     rgba(59,130,246,0.12);
+
+  /* Borders */
+  --b0:   rgba(0,232,192,0.06);
+  --b1:   rgba(0,232,192,0.14);
+  --b2:   rgba(0,232,192,0.28);
+  --b3:   rgba(0,232,192,0.5);
+
+  /* Text */
+  --t0:   #f0f8f6;
+  --t1:   #8cb8b2;
+  --t2:   #3d6862;
+  --t3:   #1e3530;
+
+  /* Typography */
+  --f-display: 'Orbitron', monospace;
+  --f-ui:      'Syne', sans-serif;
+  --f-mono:    'JetBrains Mono', monospace;
+
+  /* Motion */
+  --ease-out:    cubic-bezier(0.16,1,0.3,1);
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-smooth: cubic-bezier(0.4,0,0.2,1);
+
+  /* Radii */
+  --r1: 6px; --r2: 10px; --r3: 16px; --r4: 22px; --r5: 32px;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:100%; height:100%; background:var(--void); overflow:hidden;
+  font-family:var(--f-ui); color:var(--t0);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+a { color:inherit; text-decoration:none; }
+button { background:none; border:none; cursor:pointer; font-family:inherit; color:inherit; }
+
+/* ─── Utility ─── */
+.mono { font-family:var(--f-mono); }
+.display { font-family:var(--f-display); }
+.c-cipher { color:var(--cipher); }
+.c-amber  { color:var(--amber);  }
+.c-plasma { color:var(--plasma); }
+.c-violet { color:var(--violet-hi); }
+.c-green  { color:var(--green);  }
+.c-blue   { color:var(--blue);   }
+.c-mid    { color:var(--t1);     }
+.c-lo     { color:var(--t2);     }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width:2px; background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--b1); border-radius:2px; }
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL FX LAYERS
+   ═══════════════════════════════════════════════════════════ */
+#bg-canvas { position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+.scanlines {
+  position:fixed; inset:0; z-index:9997; pointer-events:none;
+  background:repeating-linear-gradient(180deg,
+    transparent 0,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);
+}
+.grain {
+  position:fixed; inset:0; z-index:9996; pointer-events:none; opacity:0.018;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+.vignette {
+  position:fixed; inset:0; z-index:9995; pointer-events:none;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, rgba(2,4,8,0.75) 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PHONE SHELL
+   ═══════════════════════════════════════════════════════════ */
+#shell {
+  position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:393px; height:852px;
+  border-radius:54px;
+  background:var(--abyss);
+  border:1.5px solid rgba(0,232,192,0.18);
+  box-shadow:
+    0 0 0 9px rgba(0,0,0,0.8),
+    0 0 0 10px rgba(0,232,192,0.06),
+    0 0 120px rgba(0,232,192,0.07),
+    0 80px 160px rgba(0,0,0,0.95),
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    inset 0 -1px 0 rgba(0,232,192,0.08);
+  overflow:hidden; z-index:10;
+  transition:transform 1s var(--ease-out), opacity 1s var(--ease-out);
+}
+
+/* Dynamic Island */
+#island {
+  position:absolute; top:12px; left:50%;
+  transform:translateX(-50%);
+  width:126px; height:36px;
+  background:#000;
+  border-radius:20px; z-index:200;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  overflow:hidden;
+  transition:width 0.4s var(--ease-out), height 0.4s var(--ease-out);
+  cursor:pointer;
+}
+#island::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(0,232,192,0.04),transparent);
+  pointer-events:none;
+}
+.island-cam {
+  width:10px; height:10px; border-radius:50%;
+  background:#121218; border:1.5px solid #222;
+  flex-shrink:0;
+}
+.island-cam::after {
+  content:''; display:block;
+  width:4px; height:4px; border-radius:50%;
+  background:rgba(0,232,192,0.35); margin:2px auto;
+}
+.island-text {
+  font-family:var(--f-mono); font-size:9px; color:var(--cipher);
+  letter-spacing:0.08em; white-space:nowrap; overflow:hidden;
+  max-width:0; transition:max-width 0.4s var(--ease-out);
+}
+#island.expanded { width:240px; }
+#island.expanded .island-text { max-width:200px; }
+
+/* Status Bar */
+#status-bar {
+  position:absolute; top:0; left:0; right:0; height:56px;
+  display:flex; align-items:flex-end; padding:0 24px 8px;
+  justify-content:space-between; z-index:150;
+  pointer-events:none;
+}
+.sb-time { font-family:var(--f-mono); font-size:15px; font-weight:500; letter-spacing:0.02em; }
+.sb-right { display:flex; align-items:center; gap:7px; }
+.sb-icon { font-size:11px; color:var(--t1); font-family:var(--f-mono); }
+.sb-mining-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--amber); box-shadow:0 0 8px var(--amber-glow);
+  animation:miningPulse 1s ease-in-out infinite;
+}
+@keyframes miningPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+.sb-node-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--green); box-shadow:0 0 6px rgba(16,185,129,0.6);
+}
+
+/* Screen wrapper */
+#screen { position:absolute; inset:0; overflow:hidden; border-radius:54px; }
+
+/* Home indicator */
+.home-bar {
+  position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+  width:130px; height:5px; border-radius:5px;
+  background:rgba(255,255,255,0.22); z-index:200;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   VIEWS
+   ═══════════════════════════════════════════════════════════ */
+.view {
+  position:absolute; inset:0;
+  display:none; flex-direction:column;
+  background:var(--deep); overflow:hidden;
+}
+.view.active { display:flex; }
+.view.slide-in  { animation:slideIn  0.42s var(--ease-out) both; }
+.view.slide-out { animation:slideOut 0.32s var(--ease-out) both; }
+.view.slide-up  { animation:slideUp  0.38s var(--ease-out) both; }
+@keyframes slideIn  { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes slideOut { from{transform:translateX(0);opacity:1} to{transform:translateX(-15%);opacity:0} }
+@keyframes slideUp  { from{transform:translateY(60px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.scroll { flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
+
+/* ═══════════════════════════════════════════════════════════
+   COMPONENTS
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─ Screen header ─ */
+.sh {
+  padding:60px 20px 14px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.sh-back {
+  width:34px; height:34px; border-radius:var(--r2);
+  border:1px solid var(--b1); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:15px; color:var(--t1);
+  transition:all 0.2s;
+}
+.sh-back:hover { border-color:var(--cipher); color:var(--cipher); }
+.sh-title { font-size:16px; font-weight:700; letter-spacing:-0.01em; }
+.sh-action {
+  width:34px; height:34px; border-radius:var(--r2);
+  border:1px solid var(--b1); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:13px; color:var(--t1); transition:all 0.2s;
+}
+.sh-action:hover { border-color:var(--cipher); }
+
+/* ─ Card ─ */
+.card {
+  background:var(--surface); border:1px solid var(--b1);
+  border-radius:var(--r3); overflow:hidden;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color:var(--b2); }
+.card.glow:hover { box-shadow:0 4px 30px rgba(0,232,192,0.08); }
+.card.amber-glow:hover { box-shadow:0 4px 30px rgba(247,183,49,0.1); }
+
+/* ─ Tag / Badge ─ */
+.tag {
+  font-family:var(--f-mono); font-size:8px; letter-spacing:0.1em;
+  padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center;
+  white-space:nowrap;
+}
+.tag.cipher { background:var(--cipher-dim); color:var(--cipher); border:1px solid rgba(0,232,192,0.2); }
+.tag.amber  { background:var(--amber-dim);  color:var(--amber);  border:1px solid rgba(247,183,49,0.2); }
+.tag.green  { background:var(--green-dim);  color:var(--green);  border:1px solid rgba(16,185,129,0.2); }
+.tag.violet { background:var(--violet-dim); color:var(--violet-hi); border:1px solid rgba(157,93,240,0.2); }
+.tag.plasma { background:var(--plasma-dim); color:var(--plasma); border:1px solid rgba(255,60,110,0.2); }
+.tag.blue   { background:var(--blue-dim);   color:var(--blue);   border:1px solid rgba(59,130,246,0.2); }
+
+/* ─ Toggle ─ */
+.toggle {
+  width:44px; height:24px; border-radius:100px;
+  background:var(--elevated); border:1px solid var(--b1);
+  position:relative; cursor:pointer;
+  transition:background 0.25s, border-color 0.25s; flex-shrink:0;
+}
+.toggle.on { background:var(--cipher); border-color:var(--cipher); }
+.toggle-thumb {
+  position:absolute; top:3px; left:3px;
+  width:16px; height:16px; border-radius:50%;
+  background:#fff; transition:transform 0.28s var(--ease-spring);
+  box-shadow:0 1px 5px rgba(0,0,0,0.4);
+}
+.toggle.on .toggle-thumb { transform:translateX(20px); }
+
+/* ─ Progress bar ─ */
+.pbar { height:4px; background:var(--b0); border-radius:3px; overflow:hidden; }
+.pbar-fill { height:100%; border-radius:3px; transition:width 0.6s var(--ease-out); }
+.pbar-fill.cipher { background:var(--cipher); box-shadow:0 0 8px var(--cipher-glow); }
+.pbar-fill.amber  { background:var(--amber);  box-shadow:0 0 8px var(--amber-glow); }
+.pbar-fill.green  { background:var(--green);  }
+.pbar-fill.violet { background:var(--violet-hi); }
+.pbar-fill.gradient {
+  background:linear-gradient(90deg, var(--cipher), var(--violet-hi));
+}
+
+/* ─ Live dot ─ */
+.live { display:inline-flex; align-items:center; gap:5px; }
+.live-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--cipher); box-shadow:0 0 8px var(--cipher-glow);
+  animation:livePulse 1.8s ease-in-out infinite;
+}
+.live-dot.amber { background:var(--amber); box-shadow:0 0 8px var(--amber-glow); }
+.live-dot.green { background:var(--green); box-shadow:0 0 8px rgba(16,185,129,0.5); }
+@keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ─ Metric card ─ */
+.metric {
+  background:var(--surface); border:1px solid var(--b1); border-radius:var(--r3);
+  padding:14px; display:flex; flex-direction:column; gap:4px;
+}
+.metric-val { font-family:var(--f-mono); font-size:20px; font-weight:700; line-height:1; }
+.metric-lbl { font-family:var(--f-mono); font-size:8px; color:var(--t2); letter-spacing:0.1em; text-transform:uppercase; }
+.metric-delta { font-family:var(--f-mono); font-size:9px; margin-top:2px; }
+
+/* ─ Section label ─ */
+.section-lbl {
+  font-family:var(--f-mono); font-size:8px; color:var(--t2);
+  letter-spacing:0.16em; text-transform:uppercase; padding:0 0 8px;
+}
+
+/* ─ Nav bar ─ */
+#nav {
+  position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+  display:flex; gap:2px;
+  background:rgba(10,18,32,0.92);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--b1); border-radius:100px;
+  padding:5px; z-index:100;
+  box-shadow:0 8px 40px rgba(0,0,0,0.7);
+}
+.nav-btn {
+  width:52px; height:40px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:17px; color:var(--t2);
+  transition:all 0.22s var(--ease-out);
+  position:relative;
+}
+.nav-btn.active { background:var(--cipher-dim); color:var(--cipher); }
+.nav-btn:hover { color:var(--t0); }
+.nav-badge {
+  position:absolute; top:4px; right:4px;
+  min-width:15px; height:15px; border-radius:100px;
+  background:var(--plasma); border:1.5px solid var(--deep);
+  font-family:var(--f-mono); font-size:7px; color:#fff; font-weight:700;
+  display:flex; align-items:center; justify-content:center; padding:0 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LOCK SCREEN
+   ═══════════════════════════════════════════════════════════ */
+#lock {
+  background:var(--void);
+  align-items:center; justify-content:center;
+}
+#lock-canvas { position:absolute; inset:0; }
+.lock-content {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center;
+  padding:0 28px 60px; gap:0; width:100%;
+}
+.lock-logo {
+  width:76px; height:76px; border-radius:26px;
+  background:linear-gradient(145deg, var(--surface), var(--elevated));
+  border:1px solid var(--b2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:34px; margin-bottom:16px;
+  box-shadow:0 0 60px rgba(0,232,192,0.12), 0 20px 40px rgba(0,0,0,0.6);
+  animation:logoFloat 4s ease-in-out infinite;
+}
+@keyframes logoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.lock-os-name {
+  font-family:var(--f-display); font-size:22px; font-weight:900;
+  letter-spacing:0.08em; color:var(--t0); margin-bottom:4px;
+}
+.lock-tagline {
+  font-family:var(--f-mono); font-size:9px; color:var(--t2);
+  letter-spacing:0.2em; text-transform:uppercase; margin-bottom:32px;
+}
+.lock-time {
+  font-family:var(--f-display); font-size:60px; font-weight:900;
+  letter-spacing:-0.02em; line-height:1;
+  background:linear-gradient(135deg, var(--t0) 0%, var(--cipher) 60%, var(--amber) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:6px;
+}
+.lock-date { font-family:var(--f-mono); font-size:12px; color:var(--t1); margin-bottom:8px; }
+.lock-stats {
+  display:flex; gap:16px; margin-bottom:36px;
+  padding:10px 18px; background:var(--cipher-dim);
+  border-radius:100px; border:1px solid var(--b1);
+}
+.lock-stat { font-family:var(--f-mono); font-size:9px; color:var(--cipher); }
+.pin-row { display:flex; gap:10px; margin-bottom:20px; }
+.pin-dot {
+  width:11px; height:11px; border-radius:50%;
+  border:1.5px solid var(--t3); transition:all 0.2s var(--ease-spring);
+}
+.pin-dot.on { background:var(--cipher); border-color:var(--cipher); box-shadow:0 0 14px var(--cipher-glow); transform:scale(1.3); }
+.keypad {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+  width:100%; max-width:270px;
+}
+.kkey {
+  aspect-ratio:1; border-radius:var(--r3);
+  background:rgba(10,18,32,0.7); border:1px solid var(--b1);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; backdrop-filter:blur(12px);
+  transition:all 0.12s;
+}
+.kkey:active, .kkey:hover {
+  background:rgba(0,232,192,0.08); border-color:var(--cipher);
+  transform:scale(0.94); box-shadow:0 0 20px rgba(0,232,192,0.12);
+}
+.kkey-n { font-family:var(--f-mono); font-size:22px; font-weight:500; color:var(--t0); }
+.kkey-a { font-family:var(--f-mono); font-size:7px; color:var(--t2); letter-spacing:0.15em; }
+.lock-hint { font-family:var(--f-mono); font-size:9px; color:var(--t3); margin-top:14px; }
+
+/* ═══════════════════════════════════════════════════════════
+   HOME COMMAND CENTER
+   ═══════════════════════════════════════════════════════════ */
+#home {
+  background:var(--deep);
+}
+/* Ambient gradient pulse */
+.home-ambient {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(0,232,192,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 85% 80%, rgba(124,58,237,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(247,183,49,0.02) 0%, transparent 70%);
+  animation:ambientShift 8s ease-in-out infinite alternate;
+}
+@keyframes ambientShift {
+  from { opacity:0.7; }
+  to   { opacity:1.4; }
+}
+.home-scroll { position:relative; z-index:1; }
+
+/* Header */
+.home-header {
+  padding:62px 20px 0;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.home-greeting { font-size:24px; font-weight:800; letter-spacing:-0.025em; line-height:1.1; }
+.home-sub { font-family:var(--f-mono); font-size:9px; color:var(--t2); letter-spacing:0.12em; margin-top:4px; }
+.home-avatar {
+  width:42px; height:42px; border-radius:var(--r2);
+  background:linear-gradient(135deg, var(--cipher-dim), var(--violet-dim));
+  border:1px solid var(--b2); display:flex; align-items:center; justify-content:center;
+  font-size:20px; cursor:pointer; flex-shrink:0;
+  transition:all 0.2s;
+}
+.home-avatar:hover { transform:scale(1.05); border-color:var(--cipher); }
+
+/* Ticker strip */
+.ticker {
+  overflow:hidden; height:28px;
+  margin:14px 0 0; border-top:1px solid var(--b0); border-bottom:1px solid var(--b0);
+  background:rgba(0,232,192,0.02);
+}
+.ticker-inner {
+  display:flex; gap:28px; height:100%; align-items:center;
+  animation:tickerScroll 22s linear infinite; white-space:nowrap;
+  padding:0 16px;
+}
+@keyframes tickerScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { font-family:var(--f-mono); font-size:9px; display:flex; align-items:center; gap:5px; }
+.ticker-sym { color:var(--t1); }
+.ticker-val { color:var(--t0); font-weight:500; }
+.ticker-chg.up   { color:var(--green); }
+.ticker-chg.down { color:var(--plasma); }
+
+/* Command grid */
+.cmd-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  padding:14px 16px 0;
+}
+.cmd-wide { grid-column:span 2; }
+
+/* Bitcoin command card */
+.btc-card {
+  padding:16px; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, rgba(247,183,49,0.07), rgba(247,183,49,0.02));
+  border:1px solid rgba(247,183,49,0.18);
+  border-radius:var(--r3); cursor:pointer;
+  transition:all 0.22s;
+}
+.btc-card::before {
+  content:''; position:absolute; top:-30px; right:-30px;
+  width:120px; height:120px;
+  background:radial-gradient(circle, rgba(247,183,49,0.08), transparent 70%);
+}
+.btc-card:hover { border-color:rgba(247,183,49,0.35); transform:translateY(-2px); }
+.btc-symbol { font-family:var(--f-display); font-size:10px; color:var(--amber); letter-spacing:0.15em; margin-bottom:6px; }
+.btc-price { font-family:var(--f-mono); font-size:24px; font-weight:700; color:var(--t0); letter-spacing:-0.02em; }
+.btc-change { font-family:var(--f-mono); font-size:10px; margin-top:3px; }
+
+/* Mining status card */
+.mining-card {
+  padding:16px; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, rgba(247,183,49,0.05), rgba(247,183,49,0.01));
+  border:1px solid rgba(247,183,49,0.15); border-radius:var(--r3);
+  cursor:pointer; transition:all 0.22s;
+}
+.mining-card:hover { border-color:rgba(247,183,49,0.3); transform:translateY(-2px); }
+.mining-hashrate { font-family:var(--f-mono); font-size:14px; font-weight:700; color:var(--amber); }
+.mining-label { font-family:var(--f-mono); font-size:8px; color:var(--t2); margin-top:2px; letter-spacing:0.1em; text-transform:uppercase; }
+.mining-earn  { font-family:var(--f-mono); font-size:10px; color:var(--green); margin-top:6px; }
+.hash-anim {
+  position:absolute; bottom:-10px; right:-10px;
+  width:70px; height:70px; opacity:0.15;
+  animation:hashSpin 3s linear infinite;
+}
+@keyframes hashSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+/* Node status card */
+.node-card {
+  padding:16px; grid-column:span 2;
+  background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(16,185,129,0.01));
+  border:1px solid rgba(16,185,129,0.18); border-radius:var(--r3);
+  cursor:pointer; transition:all 0.22s;
+}
+.node-card:hover { border-color:rgba(16,185,129,0.3); }
+.node-stats { display:flex; gap:20px; margin-top:8px; }
+.node-stat { font-family:var(--f-mono); }
+.node-stat-val { font-size:14px; font-weight:700; }
+.node-stat-lbl { font-size:8px; color:var(--t2); letter-spacing:0.1em; text-transform:uppercase; }
+
+/* LN card */
+.ln-card {
+  padding:16px; grid-column:span 2;
+  background:linear-gradient(135deg, rgba(0,232,192,0.06), rgba(0,232,192,0.01));
+  border:1px solid var(--b1); border-radius:var(--r3); cursor:pointer; transition:all 0.22s;
+}
+.ln-card:hover { border-color:var(--b2); transform:translateY(-1px); }
+.ln-balance { font-family:var(--f-mono); font-size:26px; font-weight:700; color:var(--cipher); letter-spacing:-0.02em; }
+.ln-meta { font-family:var(--f-mono); font-size:9px; color:var(--t2); margin-top:3px; }
+.ln-channels { display:flex; gap:8px; margin-top:10px; }
+.ln-ch { flex:1; }
+.ln-ch-lbl { font-family:var(--f-mono); font-size:8px; color:var(--t2); margin-bottom:4px; }
+
+/* Privacy card */
+.priv-card {
+  padding:14px; border-radius:var(--r3); cursor:pointer;
+  background:linear-gradient(135deg, rgba(124,58,237,0.08), rgba(124,58,237,0.02));
+  border:1px solid rgba(124,58,237,0.2); transition:all 0.22s;
+}
+.priv-card:hover { border-color:rgba(124,58,237,0.35); }
+.priv-score { font-family:var(--f-display); font-size:28px; font-weight:900; color:var(--violet-hi); }
+.priv-grade { font-family:var(--f-mono); font-size:8px; color:var(--t2); letter-spacing:0.12em; text-transform:uppercase; margin-top:2px; }
+.priv-badges { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+
+/* System card */
+.sys-card {
+  padding:14px; border-radius:var(--r3); cursor:pointer;
+  background:var(--surface); border:1px solid var(--b1); transition:all 0.22s;
+}
+.sys-card:hover { border-color:var(--b2); }
+.sys-meters { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+.sys-meter-row { display:flex; align-items:center; gap:8px; }
+.sys-meter-lbl { font-family:var(--f-mono); font-size:8px; color:var(--t2); width:28px; }
+.sys-meter-val { font-family:var(--f-mono); font-size:8px; color:var(--t1); width:28px; text-align:right; }
+
+/* Mini chart canvas */
+.chart-sm { width:100%; height:38px; display:block; }
+
+/* ═══════════════════════════════════════════════════════════
+   MINING CONTROL CENTER
+   ═══════════════════════════════════════════════════════════ */
+#mining {
+  background:var(--deep);
+}
+.mining-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(247,183,49,0.06), transparent 70%);
+}
+.hashrate-hero {
+  padding:60px 20px 0;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+.hash-display {
+  font-family:var(--f-display); font-size:38px; font-weight:900;
+  color:var(--amber); letter-spacing:0.04em; line-height:1;
+  text-shadow:0 0 40px rgba(247,183,49,0.4);
+  position:relative;
+}
+.hash-display::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse, rgba(247,183,49,0.15), transparent 70%);
+  animation:hashGlow 2s ease-in-out infinite alternate; pointer-events:none;
+}
+@keyframes hashGlow { from{opacity:0.5} to{opacity:1} }
+.hash-unit { font-family:var(--f-mono); font-size:12px; color:var(--t1); margin-top:4px; }
+
+/* Mining canvas */
+#mining-canvas { display:block; width:100%; height:120px; }
+
+/* Capacity slider */
+.capacity-section { padding:0 16px; margin-top:4px; }
+.capacity-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.capacity-title { font-family:var(--f-mono); font-size:10px; font-weight:700; color:var(--t0); }
+.capacity-pct { font-family:var(--f-display); font-size:18px; font-weight:900; color:var(--amber); }
+.slider-track { position:relative; height:6px; background:var(--b0); border-radius:3px; cursor:pointer; }
+.slider-fill { height:100%; border-radius:3px; background:linear-gradient(90deg, var(--amber), #ff8c00); transition:width 0.1s; box-shadow:0 0 12px var(--amber-glow); }
+.slider-thumb {
+  position:absolute; top:50%; transform:translate(-50%,-50%);
+  width:22px; height:22px; border-radius:50%;
+  background:var(--amber); border:3px solid var(--deep);
+  box-shadow:0 0 20px var(--amber-glow); cursor:grab;
+  transition:transform 0.15s;
+}
+.slider-thumb:active { cursor:grabbing; transform:translate(-50%,-50%) scale(1.2); }
+
+/* Pool cards */
+.pool-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:14px 16px 0; }
+.pool-card {
+  padding:13px; border-radius:var(--r3);
+  background:var(--surface); border:1px solid var(--b1);
+  cursor:pointer; transition:all 0.2s;
+}
+.pool-card.active { border-color:var(--amber); background:var(--amber-dim); }
+.pool-card:hover { border-color:rgba(247,183,49,0.3); }
+.pool-name { font-size:12px; font-weight:700; }
+.pool-meta { font-family:var(--f-mono); font-size:9px; color:var(--t2); margin-top:2px; }
+.pool-fee  { font-family:var(--f-mono); font-size:9px; color:var(--amber); margin-top:4px; }
+
+/* Earnings breakdown */
+.earnings-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:14px 16px 0; }
+.earn-card {
+  padding:12px; border-radius:var(--r3); text-align:center;
+  background:var(--surface); border:1px solid var(--b1);
+}
+.earn-val { font-family:var(--f-mono); font-size:14px; font-weight:700; }
+.earn-lbl { font-family:var(--f-mono); font-size:7px; color:var(--t2); letter-spacing:0.1em; text-transform:uppercase; margin-top:3px; }
+
+/* Thermal bars */
+.thermal-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:14px 16px 0; }
+.thermal-item { padding:12px; background:var(--surface); border:1px solid var(--b1); border-radius:var(--r3); }
+.thermal-name { font-family:var(--f-mono); font-size:9px; color:var(--t2); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.1em; }
+.thermal-temp { font-family:var(--f-mono); font-size:16px; font-weight:700; margin-bottom:6px; }
+.thermal-bar { height:5px; background:var(--b0); border-radius:3px; overflow:hidden; }
+.thermal-fill { height:100%; border-radius:3px; }
+
+/* ═══════════════════════════════════════════════════════════
+   NODE COMMAND CENTER
+   ═══════════════════════════════════════════════════════════ */
+#node { background:var(--deep); }
+.node-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(16,185,129,0.06), transparent 70%);
+}
+
+/* Block stream */
+.block-stream {
+  margin:0 16px 14px;
+  padding:14px;
+  background:var(--surface); border:1px solid rgba(16,185,129,0.2);
+  border-radius:var(--r3); overflow:hidden; position:relative;
+}
+.block-row { display:flex; gap:8px; overflow-x:hidden; }
+.block-item {
+  flex-shrink:0; width:60px; height:60px; border-radius:var(--r2);
+  background:var(--elevated); border:1px solid rgba(16,185,129,0.15);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition:all 0.3s;
+}
+.block-item.new-block {
+  border-color:var(--green); background:var(--green-dim);
+  animation:newBlock 0.6s var(--ease-spring);
+}
+@keyframes newBlock { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+.block-num { font-family:var(--f-mono); font-size:8px; font-weight:700; color:var(--green); }
+.block-txs { font-family:var(--f-mono); font-size:7px; color:var(--t2); }
+.block-size { font-family:var(--f-mono); font-size:7px; color:var(--t1); }
+
+/* Mempool viz */
+#mempool-canvas { display:block; width:100%; height:100px; }
+
+/* Peer list */
+.peer-item {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 0; border-bottom:1px solid var(--b0);
+}
+.peer-item:last-child { border-bottom:none; }
+.peer-flag { width:22px; height:16px; border-radius:2px; background:var(--elevated); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+.peer-info { flex:1; }
+.peer-addr { font-family:var(--f-mono); font-size:10px; color:var(--t0); }
+.peer-meta { font-family:var(--f-mono); font-size:8px; color:var(--t2); margin-top:2px; }
+.peer-ping { font-family:var(--f-mono); font-size:9px; }
+
+/* ═══════════════════════════════════════════════════════════
+   WALLET (ENHANCED)
+   ═══════════════════════════════════════════════════════════ */
+#wallet { background:var(--deep); }
+.wallet-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(247,183,49,0.04), transparent 65%);
+}
+.wallet-header-area {
+  position:relative; z-index:1;
+  padding:58px 16px 14px;
+}
+.wh-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+
+/* Portfolio balance */
+.portfolio-card {
+  padding:22px;
+  background:linear-gradient(135deg, rgba(247,183,49,0.07), rgba(0,232,192,0.04), rgba(124,58,237,0.05));
+  border:1px solid var(--b2); border-radius:var(--r4); position:relative; overflow:hidden;
+}
+.portfolio-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background:linear-gradient(to bottom, rgba(255,255,255,0.02), transparent);
+  pointer-events:none;
+}
+.portfolio-lbl { font-family:var(--f-mono); font-size:8px; color:var(--t2); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:5px; }
+.portfolio-btc { font-family:var(--f-display); font-size:28px; font-weight:900; color:var(--t0); letter-spacing:-0.01em; }
+.portfolio-usd { font-family:var(--f-mono); font-size:13px; color:var(--t1); margin-top:4px; }
+.portfolio-actions { display:flex; gap:8px; margin-top:16px; }
+.p-action {
+  flex:1; height:44px; border-radius:var(--r3);
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; border:1px solid transparent;
+}
+.p-action.primary { background:var(--cipher); color:var(--void); border-color:var(--cipher); }
+.p-action.primary:hover { background:#00d4b0; box-shadow:0 6px 24px rgba(0,232,192,0.3); transform:translateY(-1px); }
+.p-action.sec { background:var(--surface); border-color:var(--b1); color:var(--t0); }
+.p-action.sec:hover { border-color:var(--b2); }
+
+/* Asset list */
+.asset-row {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 0; border-bottom:1px solid var(--b0);
+}
+.asset-icon {
+  width:38px; height:38px; border-radius:var(--r2);
+  display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;
+}
+.asset-info { flex:1; }
+.asset-name { font-size:13px; font-weight:600; }
+.asset-sub  { font-family:var(--f-mono); font-size:9px; color:var(--t2); margin-top:2px; }
+.asset-vals { text-align:right; }
+.asset-val { font-family:var(--f-mono); font-size:12px; font-weight:600; }
+.asset-chg { font-family:var(--f-mono); font-size:9px; margin-top:2px; }
+
+/* TX list */
+.tx-row {
+  display:flex; align-items:center; gap:10px;
+  padding:11px 0; border-bottom:1px solid var(--b0);
+}
+.tx-row:last-child { border-bottom:none; }
+.tx-icon {
+  width:34px; height:34px; border-radius:var(--r2);
+  display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;
+}
+.tx-body { flex:1; }
+.tx-label  { font-size:12px; font-weight:500; }
+.tx-meta   { font-family:var(--f-mono); font-size:9px; color:var(--t2); margin-top:2px; }
+.tx-amount { font-family:var(--f-mono); font-size:12px; font-weight:700; text-align:right; }
+.tx-usd    { font-family:var(--f-mono); font-size:9px; color:var(--t2); text-align:right; margin-top:2px; }
+
+/* ═══════════════════════════════════════════════════════════
+   MESSAGES
+   ═══════════════════════════════════════════════════════════ */
+#messages { background:var(--deep); }
+.msg-header {
+  padding:58px 20px 12px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.did-strip {
+  margin:0 16px 12px; padding:10px 14px;
+  background:var(--violet-dim); border:1px solid rgba(124,58,237,0.25);
+  border-radius:var(--r3); display:flex; align-items:center; gap:10px;
+  cursor:pointer;
+}
+.did-icon { width:32px; height:32px; border-radius:var(--r1); background:var(--violet-dim); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.did-addr { font-family:var(--f-mono); font-size:10px; color:var(--t1); }
+.did-verified { font-family:var(--f-mono); font-size:8px; color:var(--green); margin-left:auto; }
+
+.chat-row {
+  display:flex; align-items:center; gap:12px;
+  padding:11px 16px; cursor:pointer; transition:background 0.15s;
+}
+.chat-row:hover { background:var(--surface); }
+.chat-ava {
+  width:46px; height:46px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; font-weight:700; flex-shrink:0;
+  position:relative; border:1.5px solid transparent;
+}
+.chat-ava.online::after {
+  content:''; position:absolute; bottom:0; right:0;
+  width:11px; height:11px; border-radius:50%;
+  background:var(--green); border:2px solid var(--deep);
+}
+.chat-content { flex:1; min-width:0; }
+.chat-name { font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; }
+.chat-preview { font-family:var(--f-mono); font-size:10px; color:var(--t2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chat-meta { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.chat-time { font-family:var(--f-mono); font-size:8px; color:var(--t3); }
+.chat-badge { min-width:18px; height:18px; background:var(--cipher); color:var(--void); border-radius:100px; font-family:var(--f-mono); font-size:8px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+
+/* ═══════════════════════════════════════════════════════════
+   FEED
+   ═══════════════════════════════════════════════════════════ */
+#feed { background:var(--deep); }
+.relay-bar {
+  margin:0 16px 10px; padding:8px 12px;
+  background:var(--surface); border:1px solid var(--b1); border-radius:var(--r2);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.relay-url { font-family:var(--f-mono); font-size:9px; color:var(--t2); }
+.relay-peers { font-family:var(--f-mono); font-size:9px; color:var(--green); }
+
+.filter-scroll { display:flex; gap:7px; padding:0 16px 10px; overflow-x:auto; scrollbar-width:none; }
+.filter-scroll::-webkit-scrollbar { display:none; }
+.fc { flex-shrink:0; padding:5px 12px; border-radius:100px; border:1px solid var(--b1); background:var(--surface); font-family:var(--f-mono); font-size:9px; color:var(--t2); cursor:pointer; transition:all 0.2s; }
+.fc.on { background:var(--cipher-dim); border-color:var(--cipher); color:var(--cipher); }
+
+.post {
+  margin:0 16px 10px; padding:0;
+  background:var(--surface); border:1px solid var(--b1); border-radius:var(--r3);
+  transition:border-color 0.2s;
+}
+.post:hover { border-color:var(--b2); }
+.post-hdr { padding:12px 14px 0; display:flex; align-items:center; gap:10px; }
+.post-ava { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0; }
+.post-meta-info { flex:1; }
+.post-author { font-size:12px; font-weight:700; display:flex; align-items:center; gap:4px; }
+.post-ts { font-family:var(--f-mono); font-size:8px; color:var(--t2); margin-top:1px; }
+.post-relay-tag { font-family:var(--f-mono); font-size:7px; padding:2px 6px; border-radius:3px; background:var(--cipher-dim); color:var(--cipher); }
+.post-body { padding:9px 14px 10px; font-size:12px; line-height:1.65; color:var(--t1); }
+.post-body .ht { color:var(--cipher); }
+.post-body .mn { color:var(--violet-hi); }
+.post-actions { display:flex; padding:0 14px 12px; }
+.pa {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:4px;
+  padding:7px 0; border-radius:var(--r1); cursor:pointer;
+  font-family:var(--f-mono); font-size:9px; color:var(--t2);
+  transition:all 0.15s;
+}
+.pa:hover { background:var(--elevated); }
+.pa.zap:hover { color:var(--amber); }
+.pa.reply:hover { color:var(--cipher); }
+.pa.boost:hover { color:var(--green); }
+.pa.zapped { color:var(--amber); }
+.zap-anim { animation:zapPop 0.4s var(--ease-spring); }
+@keyframes zapPop { 0%{transform:scale(1)} 50%{transform:scale(1.5)} 100%{transform:scale(1)} }
+
+/* ═══════════════════════════════════════════════════════════
+   SYSTEM MONITOR
+   ═══════════════════════════════════════════════════════════ */
+#system { background:var(--deep); }
+#cpu-canvas { display:block; width:100%; height:90px; }
+.process-row {
+  display:flex; align-items:center; gap:8px;
+  padding:9px 0; border-bottom:1px solid var(--b0);
+}
+.process-row:last-child { border-bottom:none; }
+.proc-name { flex:1; font-family:var(--f-mono); font-size:10px; color:var(--t0); }
+.proc-cpu  { font-family:var(--f-mono); font-size:9px; color:var(--amber); width:36px; text-align:right; }
+.proc-mem  { font-family:var(--f-mono); font-size:9px; color:var(--cipher); width:36px; text-align:right; }
+.proc-sand { width:24px; height:24px; border-radius:var(--r1); display:flex; align-items:center; justify-content:center; font-size:10px; background:var(--elevated); }
+
+/* ═══════════════════════════════════════════════════════════
+   SETTINGS
+   ═══════════════════════════════════════════════════════════ */
+#settings { background:var(--deep); }
+.priv-ring-card {
+  margin:0 16px 16px; padding:20px;
+  background:linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,232,192,0.04));
+  border:1px solid rgba(124,58,237,0.2); border-radius:var(--r4);
+  display:flex; align-items:center; gap:18px;
+}
+.ring-wrap { position:relative; width:90px; height:90px; flex-shrink:0; }
+.ring-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+.ring-track { fill:none; stroke:var(--b0); stroke-width:7; }
+.ring-arc { fill:none; stroke:var(--cipher); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset 1.2s var(--ease-out); filter:drop-shadow(0 0 5px var(--cipher-glow)); }
+.ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ring-num { font-family:var(--f-display); font-size:22px; font-weight:900; color:var(--t0); }
+.ring-grade-lbl { font-family:var(--f-mono); font-size:8px; color:var(--cipher); }
+.priv-ring-info { flex:1; }
+.priv-ring-title { font-size:15px; font-weight:700; margin-bottom:4px; }
+.priv-ring-sub { font-family:var(--f-mono); font-size:9px; color:var(--t2); line-height:1.7; }
+.priv-feats { display:flex; flex-wrap:wrap; gap:4px; margin-top:10px; }
+
+.sgroup { padding:0 16px 16px; }
+.sgroup-lbl { font-family:var(--f-mono); font-size:8px; color:var(--t3); letter-spacing:0.16em; text-transform:uppercase; padding-bottom:8px; }
+.srow {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 14px; background:var(--surface); border:1px solid var(--b1);
+  border-radius:var(--r3); margin-bottom:6px; cursor:pointer; transition:all 0.2s;
+}
+.srow:hover { border-color:var(--b2); }
+.srow-icon { width:34px; height:34px; border-radius:var(--r2); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.srow-info { flex:1; }
+.srow-name { font-size:12px; font-weight:600; }
+.srow-desc { font-family:var(--f-mono); font-size:8px; color:var(--t2); margin-top:2px; }
+.srow-ctrl { display:flex; align-items:center; gap:8px; }
+.srow-val { font-family:var(--f-mono); font-size:9px; color:var(--cipher); }
+
+/* ═══════════════════════════════════════════════════════════
+   APP STORE
+   ═══════════════════════════════════════════════════════════ */
+#store { background:var(--deep); }
+.featured-banner {
+  margin:0 16px 16px; height:160px; border-radius:var(--r4);
+  background:linear-gradient(135deg, #071420 0%, #050e18 100%);
+  border:1px solid var(--b2); position:relative; overflow:hidden; cursor:pointer;
+}
+.featured-glow {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 20% 50%, rgba(0,232,192,0.1), transparent 60%),
+             radial-gradient(ellipse at 80% 30%, rgba(124,58,237,0.1), transparent 60%);
+}
+.featured-content { position:relative; z-index:2; padding:18px; }
+.featured-eyebrow { font-family:var(--f-mono); font-size:8px; color:var(--cipher); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:6px; }
+.featured-title { font-size:20px; font-weight:800; letter-spacing:-0.02em; line-height:1.15; margin-bottom:5px; }
+.featured-desc { font-size:11px; color:var(--t1); line-height:1.5; max-width:180px; }
+.featured-btn {
+  position:absolute; bottom:16px; right:16px;
+  background:var(--cipher); color:var(--void);
+  font-size:10px; font-weight:800; padding:6px 14px; border-radius:100px; cursor:pointer;
+  transition:all 0.2s;
+}
+.featured-btn:hover { background:#00d4b0; transform:scale(1.05); }
+
+.store-sec { padding:0 16px 16px; }
+.store-sec-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.store-sec-title { font-size:13px; font-weight:700; }
+.store-see-all { font-family:var(--f-mono); font-size:9px; color:var(--cipher); cursor:pointer; }
+.app-row-item {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 0; border-bottom:1px solid var(--b0); cursor:pointer;
+}
+.app-row-item:last-child { border-bottom:none; }
+.app-row-ico { width:50px; height:50px; border-radius:var(--r3); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.app-row-body { flex:1; }
+.app-row-name { font-size:12px; font-weight:600; }
+.app-row-desc { font-family:var(--f-mono); font-size:9px; color:var(--t2); margin-top:2px; }
+.app-row-tags { display:flex; gap:4px; margin-top:5px; }
+.get-btn {
+  padding:6px 14px; border-radius:100px;
+  background:var(--elevated); border:1px solid var(--b1);
+  font-family:var(--f-mono); font-size:9px; font-weight:700;
+  color:var(--cipher); cursor:pointer; transition:all 0.2s; white-space:nowrap;
+}
+.get-btn:hover { background:var(--cipher-dim); border-color:var(--cipher); }
+.get-btn.got { color:var(--green); border-color:rgba(16,185,129,0.3); }
+
+/* ═══════════════════════════════════════════════════════════
+   PAY MODAL
+   ═══════════════════════════════════════════════════════════ */
+#pay-modal {
+  position:absolute; inset:0;
+  background:rgba(2,4,8,0.88); backdrop-filter:blur(20px);
+  z-index:500; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-end;
+  opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+#pay-modal.open { opacity:1; pointer-events:all; }
+.pay-sheet {
+  width:100%;
+  background:var(--elevated);
+  border:1px solid var(--b2); border-bottom:none;
+  border-radius:var(--r4) var(--r4) 0 0;
+  padding:20px 22px 44px;
+  transform:translateY(100%); transition:transform 0.42s var(--ease-out);
+}
+#pay-modal.open .pay-sheet { transform:translateY(0); }
+.pay-handle { width:36px; height:4px; background:var(--b1); border-radius:4px; margin:0 auto 18px; }
+.pay-title { font-size:17px; font-weight:700; text-align:center; margin-bottom:3px; }
+.pay-recipient { font-family:var(--f-mono); font-size:10px; color:var(--t2); text-align:center; margin-bottom:20px; }
+.pay-amount-big { font-family:var(--f-display); font-size:46px; font-weight:900; text-align:center; color:var(--cipher); letter-spacing:-0.02em; line-height:1; }
+.pay-amount-sub { font-family:var(--f-mono); font-size:12px; color:var(--t2); text-align:center; margin:4px 0 20px; }
+.numpad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+.nkey {
+  height:54px; border-radius:var(--r3);
+  background:var(--surface); border:1px solid var(--b1);
+  font-family:var(--f-mono); font-size:20px; color:var(--t0);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:all 0.12s;
+}
+.nkey:active, .nkey:hover { background:var(--cipher-dim); border-color:var(--cipher); }
+.pay-btn {
+  width:100%; height:52px; border-radius:var(--r3);
+  background:var(--cipher); color:var(--void);
+  font-family:var(--f-ui); font-size:15px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  cursor:pointer; border:none; transition:all 0.2s;
+}
+.pay-btn:hover { background:#00d4b0; transform:translateY(-1px); box-shadow:0 8px 30px rgba(0,232,192,0.3); }
+
+/* ═══════════════════════════════════════════════════════════
+   SUCCESS OVERLAY
+   ═══════════════════════════════════════════════════════════ */
+#success-overlay {
+  position:absolute; inset:0;
+  background:rgba(2,4,8,0.94); z-index:600;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+#success-overlay.show { opacity:1; pointer-events:all; }
+.success-ring {
+  width:90px; height:90px; border-radius:50%;
+  background:rgba(0,232,192,0.08); border:2px solid var(--cipher);
+  display:flex; align-items:center; justify-content:center; font-size:38px;
+  box-shadow:0 0 80px rgba(0,232,192,0.25);
+  animation:successBoom 0.5s var(--ease-spring);
+}
+@keyframes successBoom { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+.success-title { font-family:var(--f-display); font-size:20px; font-weight:900; color:var(--cipher); }
+.success-detail { font-family:var(--f-mono); font-size:11px; color:var(--t2); text-align:center; line-height:1.7; }
+
+/* ═══════════════════════════════════════════════════════════
+   NOTIFICATION DRAWER
+   ═══════════════════════════════════════════════════════════ */
+#notif-drawer {
+  position:absolute; top:0; left:0; right:0; z-index:400;
+  background:rgba(7,13,24,0.94); backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--b1);
+  transform:translateY(-100%); transition:transform 0.4s var(--ease-out);
+  max-height:65%; overflow-y:auto;
+}
+#notif-drawer.open { transform:translateY(0); }
+.notif-drawer-hdr { padding:54px 20px 10px; display:flex; align-items:center; justify-content:space-between; }
+.notif-drawer-title { font-size:19px; font-weight:700; }
+.notif-clear-btn { font-family:var(--f-mono); font-size:9px; color:var(--cipher); cursor:pointer; }
+.notif-item { display:flex; align-items:flex-start; gap:12px; padding:12px 20px; border-top:1px solid var(--b0); }
+.notif-ico { width:36px; height:36px; border-radius:var(--r2); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.notif-body { flex:1; }
+.notif-app { font-family:var(--f-mono); font-size:8px; color:var(--t2); letter-spacing:0.1em; margin-bottom:3px; }
+.notif-text { font-size:12px; line-height:1.5; color:var(--t0); }
+.notif-time { font-family:var(--f-mono); font-size:8px; color:var(--t3); margin-top:3px; }
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+@keyframes fadeInUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.fiu { animation:fadeInUp 0.45s var(--ease-out) both; }
+.fiu-1 { animation-delay:0.05s; }
+.fiu-2 { animation-delay:0.10s; }
+.fiu-3 { animation-delay:0.15s; }
+.fiu-4 { animation-delay:0.20s; }
+.fiu-5 { animation-delay:0.25s; }
+.fiu-6 { animation-delay:0.30s; }
+.fiu-7 { animation-delay:0.35s; }
+
+@keyframes shimmer {
+  0%  { background-position:-200% center; }
+  100%{ background-position:+200% center; }
+}
+.shimmer {
+  background:linear-gradient(90deg, var(--t3) 0%, var(--t1) 50%, var(--t3) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation:shimmer 3s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE: DESKTOP (> phone width)
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:430px) {
+  #shell { width:100vw; height:100vh; border-radius:0; border:none; box-shadow:none; }
+  #screen { border-radius:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- FX layers -->
+<canvas id="bg-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- ══════════════════════════════════════
+     SHELL
+     ══════════════════════════════════════ -->
+<div id="shell">
+
+  <!-- Dynamic Island -->
+  <div id="island" onclick="toggleIsland()">
+    <div class="island-cam"></div>
+    <span class="island-text" id="island-text">⚡ Mining · 84.2 MH/s · +12 sats/hr</span>
+  </div>
+
+  <!-- Status Bar -->
+  <div id="status-bar">
+    <span class="sb-time mono" id="sb-clock">09:41</span>
+    <div class="sb-right">
+      <span class="sb-icon">🛡</span>
+      <span class="sb-icon mono">100%</span>
+      <div class="sb-mining-dot" title="Mining active"></div>
+      <div class="sb-node-dot"   title="Node online"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN ══════════ -->
+  <div id="screen">
+
+    <!-- ══════════════════════════════
+         LOCK SCREEN
+         ══════════════════════════════ -->
+    <div id="lock" class="view active">
+      <canvas id="lock-canvas"></canvas>
+      <div class="lock-content">
+        <div class="lock-logo">👻</div>
+        <div class="lock-os-name">PHANTOMOS</div>
+        <div class="lock-tagline">Sovereign · Private · Hardened</div>
+        <div class="lock-time shimmer" id="lock-time">09:41</div>
+        <div class="lock-date mono" id="lock-date">Sunday, March 22</div>
+        <div class="lock-stats">
+          <span class="lock-stat">⛏ 84.2 MH/s</span>
+          <span class="lock-stat">⚡ Node: 879,421</span>
+          <span class="lock-stat">🛡 Score: 98</span>
+        </div>
+        <div class="pin-row">
+          <div class="pin-dot" id="p0"></div><div class="pin-dot" id="p1"></div>
+          <div class="pin-dot" id="p2"></div><div class="pin-dot" id="p3"></div>
+          <div class="pin-dot" id="p4"></div><div class="pin-dot" id="p5"></div>
+        </div>
+        <div class="keypad" id="keypad">
+          <div class="kkey" data-k="1"><div class="kkey-n">1</div></div>
+          <div class="kkey" data-k="2"><div class="kkey-n">2</div><div class="kkey-a">ABC</div></div>
+          <div class="kkey" data-k="3"><div class="kkey-n">3</div><div class="kkey-a">DEF</div></div>
+          <div class="kkey" data-k="4"><div class="kkey-n">4</div><div class="kkey-a">GHI</div></div>
+          <div class="kkey" data-k="5"><div class="kkey-n">5</div><div class="kkey-a">JKL</div></div>
+          <div class="kkey" data-k="6"><div class="kkey-n">6</div><div class="kkey-a">MNO</div></div>
+          <div class="kkey" data-k="7"><div class="kkey-n">7</div><div class="kkey-a">PQRS</div></div>
+          <div class="kkey" data-k="8"><div class="kkey-n">8</div><div class="kkey-a">TUV</div></div>
+          <div class="kkey" data-k="9"><div class="kkey-n">9</div><div class="kkey-a">WXYZ</div></div>
+          <div class="kkey" data-k="bio"><div class="kkey-n">🧬</div></div>
+          <div class="kkey" data-k="0"><div class="kkey-n">0</div></div>
+          <div class="kkey" data-k="del"><div class="kkey-n">⌫</div></div>
+        </div>
+        <div class="lock-hint mono">ANY 6 DIGITS · 🧬 BIOMETRIC</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         HOME  — COMMAND CENTER
+         ══════════════════════════════ -->
+    <div id="home" class="view">
+      <div class="home-ambient"></div>
+      <div class="scroll home-scroll">
+
+        <!-- Header -->
+        <div class="home-header fiu fiu-1">
+          <div>
+            <div class="home-greeting">PHANTOM<br><span class="c-cipher">COMMAND</span></div>
+            <div class="home-sub mono">KERNEL 4.2.1 · ALL SYSTEMS SOVEREIGN</div>
+          </div>
+          <div class="home-avatar" onclick="nav('settings')">👻</div>
+        </div>
+
+        <!-- Live ticker -->
+        <div class="ticker fiu fiu-2">
+          <div class="ticker-inner" id="ticker-inner">
+            <span class="ticker-item"><span class="ticker-sym">BTC</span><span class="ticker-val">$97,420</span><span class="ticker-chg up">+2.4%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">FEES</span><span class="ticker-val">24 sat/vB</span><span class="ticker-chg up">NORMAL</span></span>
+            <span class="ticker-item"><span class="ticker-sym">BLOCK</span><span class="ticker-val">#879,421</span><span class="ticker-chg up">10m</span></span>
+            <span class="ticker-item"><span class="ticker-sym">HASH</span><span class="ticker-val">84.2 MH/s</span><span class="ticker-chg up">+18%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">LN-CAP</span><span class="ticker-val">5,420 BTC</span><span class="ticker-chg up">ATH</span></span>
+            <span class="ticker-item"><span class="ticker-sym">PEERS</span><span class="ticker-val">24 connected</span><span class="ticker-chg up">HEALTHY</span></span>
+            <span class="ticker-item"><span class="ticker-sym">MEMPOOL</span><span class="ticker-val">142 MB</span><span class="ticker-chg down">HIGH</span></span>
+            <!-- duplicate for seamless loop -->
+            <span class="ticker-item"><span class="ticker-sym">BTC</span><span class="ticker-val">$97,420</span><span class="ticker-chg up">+2.4%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">FEES</span><span class="ticker-val">24 sat/vB</span><span class="ticker-chg up">NORMAL</span></span>
+            <span class="ticker-item"><span class="ticker-sym">BLOCK</span><span class="ticker-val">#879,421</span><span class="ticker-chg up">10m</span></span>
+            <span class="ticker-item"><span class="ticker-sym">HASH</span><span class="ticker-val">84.2 MH/s</span><span class="ticker-chg up">+18%</span></span>
+            <span class="ticker-item"><span class="ticker-sym">LN-CAP</span><span class="ticker-val">5,420 BTC</span><span class="ticker-chg up">ATH</span></span>
+            <span class="ticker-item"><span class="ticker-sym">PEERS</span><span class="ticker-val">24 connected</span><span class="ticker-chg up">HEALTHY</span></span>
+            <span class="ticker-item"><span class="ticker-sym">MEMPOOL</span><span class="ticker-val">142 MB</span><span class="ticker-chg down">HIGH</span></span>
+          </div>
+        </div>
+
+        <!-- Main grid -->
+        <div class="cmd-grid">
+
+          <!-- BTC price card -->
+          <div class="btc-card fiu fiu-3" onclick="nav('wallet')">
+            <div class="btc-symbol display">₿ BITCOIN</div>
+            <div class="btc-price" id="home-btc-price">$97,420</div>
+            <div class="btc-change c-green">▲ +$2,284 today</div>
+            <canvas class="chart-sm" id="home-btc-chart"></canvas>
+          </div>
+
+          <!-- Mining card -->
+          <div class="mining-card fiu fiu-3" onclick="nav('mining')">
+            <div class="mining-label">SPARE CAPACITY</div>
+            <div class="mining-hashrate" id="home-hashrate">84.2 MH/s</div>
+            <div class="mining-earn c-green" id="home-earn">+12 sat/hr</div>
+            <svg class="hash-anim" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="30,4 56,18 56,42 30,56 4,42 4,18" stroke="rgba(247,183,49,0.6)" stroke-width="1.5"/>
+              <polygon points="30,12 48,22 48,38 30,48 12,38 12,22" stroke="rgba(247,183,49,0.4)" stroke-width="1"/>
+              <circle cx="30" cy="30" r="6" fill="rgba(247,183,49,0.2)" stroke="rgba(247,183,49,0.5)" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <!-- Node card (wide) -->
+          <div class="node-card fiu fiu-4" onclick="nav('node')">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="section-lbl" style="padding:0">BITCOIN FULL NODE</div>
+              <span class="live"><div class="live-dot green"></div><span class="mono" style="font-size:9px;color:var(--green)">ONLINE</span></span>
+            </div>
+            <div class="node-stats">
+              <div class="node-stat"><div class="node-stat-val c-green" id="home-block">#879,421</div><div class="node-stat-lbl">BLOCK HEIGHT</div></div>
+              <div class="node-stat"><div class="node-stat-val c-cipher">24</div><div class="node-stat-lbl">PEERS</div></div>
+              <div class="node-stat"><div class="node-stat-val c-amber">142 MB</div><div class="node-stat-lbl">MEMPOOL</div></div>
+              <div class="node-stat"><div class="node-stat-val" style="color:var(--violet-hi)">99.8%</div><div class="node-stat-lbl">SYNC</div></div>
+            </div>
+          </div>
+
+          <!-- LN card (wide) -->
+          <div class="ln-card fiu fiu-5" onclick="nav('wallet')">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <div class="section-lbl" style="padding:0">LIGHTNING NODE</div>
+              <span class="live"><div class="live-dot"></div><span class="mono" style="font-size:9px;color:var(--cipher)">3 CHANNELS</span></span>
+            </div>
+            <div class="ln-balance">84,200 <span style="font-size:13px;color:var(--t1)">sats</span></div>
+            <div class="ln-meta">ROUTING INCOME TODAY: +420 sats · $0.41</div>
+            <div class="ln-channels">
+              <div class="ln-ch"><div class="ln-ch-lbl">LOCAL</div><div class="pbar"><div class="pbar-fill cipher" style="width:68%"></div></div></div>
+              <div class="ln-ch"><div class="ln-ch-lbl">REMOTE</div><div class="pbar"><div class="pbar-fill violet" style="width:32%"></div></div></div>
+              <div class="ln-ch"><div class="ln-ch-lbl">FEES (24h)</div><div class="pbar"><div class="pbar-fill amber" style="width:55%"></div></div></div>
+            </div>
+          </div>
+
+          <!-- Privacy card -->
+          <div class="priv-card fiu fiu-6" onclick="nav('settings')">
+            <div class="priv-score">98</div>
+            <div class="priv-grade">PHANTOM GRADE</div>
+            <div class="priv-badges">
+              <span class="tag cipher">E2E</span>
+              <span class="tag green">TOR</span>
+              <span class="tag violet">DID</span>
+              <span class="tag amber">HSM</span>
+            </div>
+          </div>
+
+          <!-- System card -->
+          <div class="sys-card fiu fiu-6" onclick="nav('system')">
+            <div class="section-lbl" style="padding-bottom:0">SYSTEM</div>
+            <div class="sys-meters">
+              <div class="sys-meter-row">
+                <span class="sys-meter-lbl">CPU</span>
+                <div class="pbar" style="flex:1"><div class="pbar-fill amber" id="cpu-bar" style="width:62%"></div></div>
+                <span class="sys-meter-val" id="cpu-val">62%</span>
+              </div>
+              <div class="sys-meter-row">
+                <span class="sys-meter-lbl">RAM</span>
+                <div class="pbar" style="flex:1"><div class="pbar-fill cipher" id="ram-bar" style="width:48%"></div></div>
+                <span class="sys-meter-val" id="ram-val">48%</span>
+              </div>
+              <div class="sys-meter-row">
+                <span class="sys-meter-lbl">TEMP</span>
+                <div class="pbar" style="flex:1"><div class="pbar-fill gradient" id="temp-bar" style="width:55%"></div></div>
+                <span class="sys-meter-val" id="temp-val">55°C</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /cmd-grid -->
+
+        <!-- Mini app dock -->
+        <div style="padding:14px 16px 0">
+          <div class="section-lbl">APPLICATIONS</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer" onclick="nav('messages')">
+              <div style="width:54px;height:54px;border-radius:var(--r3);background:linear-gradient(135deg,rgba(0,232,192,0.15),rgba(0,232,192,0.04));border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.2s;position:relative" onmouseover="this.style.transform='scale(1.1) translateY(-3px)'" onmouseout="this.style.transform=''">💬<span style="position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;background:var(--plasma);border-radius:100px;border:2px solid var(--deep);font-family:var(--f-mono);font-size:7px;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px">3</span></div>
+              <span style="font-size:8px;color:var(--t2)">Signal+</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer" onclick="nav('feed')">
+              <div style="width:54px;height:54px;border-radius:var(--r3);background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(124,58,237,0.04));border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.1) translateY(-3px)'" onmouseout="this.style.transform=''">📡</div>
+              <span style="font-size:8px;color:var(--t2)">Nostr</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer" onclick="nav('mining')">
+              <div style="width:54px;height:54px;border-radius:var(--r3);background:linear-gradient(135deg,rgba(247,183,49,0.15),rgba(247,183,49,0.04));border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.1) translateY(-3px)'" onmouseout="this.style.transform=''">⛏</div>
+              <span style="font-size:8px;color:var(--t2)">Miner</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer" onclick="nav('store')">
+              <div style="width:54px;height:54px;border-radius:var(--r3);background:linear-gradient(135deg,rgba(255,60,110,0.15),rgba(255,60,110,0.04));border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.1) translateY(-3px)'" onmouseout="this.style.transform=''">🏪</div>
+              <span style="font-size:8px;color:var(--t2)">Store</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer" onclick="nav('node')">
+              <div style="width:54px;height:54px;border-radius:var(--r3);background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.04));border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.1) translateY(-3px)'" onmouseout="this.style.transform=''">🔗</div>
+              <span style="font-size:8px;color:var(--t2)">Node</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:90px"></div>
+      </div><!-- /scroll -->
+
+      <!-- Nav bar -->
+      <div id="nav">
+        <div class="nav-btn active" id="nav-home" onclick="nav('home')">🏠</div>
+        <div class="nav-btn" id="nav-mining" onclick="nav('mining')">⛏</div>
+        <div class="nav-btn" id="nav-wallet" onclick="openPay()">⚡</div>
+        <div class="nav-btn" id="nav-notif" onclick="toggleNotif()">🔔<div class="nav-badge">4</div></div>
+        <div class="nav-btn" id="nav-settings" onclick="nav('settings')">⚙️</div>
+      </div>
+    </div><!-- /home -->
+
+    <!-- ══════════════════════════════
+         MINING CONTROL CENTER
+         ══════════════════════════════ -->
+    <div id="mining" class="view">
+      <div class="mining-bg"></div>
+
+      <div class="scroll">
+        <div class="sh">
+          <div class="sh-back" onclick="nav('home')">←</div>
+          <div class="sh-title">⛏ Mining Control</div>
+          <div class="sh-action" id="mining-toggle-btn" onclick="toggleMining()">⏸</div>
+        </div>
+
+        <!-- Hashrate hero -->
+        <div class="hashrate-hero fiu">
+          <div class="hash-display display" id="hashrate-display">84.2 MH/s</div>
+          <div class="hash-unit mono">SHA-256 HASHRATE · SPARE CAPACITY MODE</div>
+        </div>
+
+        <!-- Mining canvas -->
+        <canvas id="mining-canvas"></canvas>
+
+        <!-- Capacity slider -->
+        <div class="capacity-section fiu fiu-2">
+          <div class="capacity-header">
+            <span class="capacity-title">SPARE CAPACITY</span>
+            <span class="capacity-pct display" id="capacity-pct">35%</span>
+          </div>
+          <div class="slider-track" id="slider-track">
+            <div class="slider-fill" id="slider-fill" style="width:35%"></div>
+            <div class="slider-thumb" id="slider-thumb" style="left:35%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px">
+            <span class="mono" style="font-size:8px;color:var(--t2)">0% — ECO</span>
+            <span class="mono" style="font-size:8px;color:var(--t2)">50% — BALANCED</span>
+            <span class="mono" style="font-size:8px;color:var(--amber)">100% — MAX</span>
+          </div>
+        </div>
+
+        <!-- Auto-throttle info -->
+        <div style="margin:10px 16px 0;padding:10px 14px;background:var(--cipher-dim);border:1px solid var(--b1);border-radius:var(--r3);display:flex;align-items:center;gap:10px" class="fiu fiu-2">
+          <span style="font-size:18px">🤖</span>
+          <div style="flex:1">
+            <div style="font-family:var(--f-mono);font-size:10px;font-weight:700;color:var(--cipher)">AUTO-THROTTLE ACTIVE</div>
+            <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-top:2px">Pauses when screen-on · Resumes on idle · Thermal protection at 75°C</div>
+          </div>
+          <div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div>
+        </div>
+
+        <!-- Pool selection -->
+        <div style="padding:14px 16px 0" class="fiu fiu-3">
+          <div class="section-lbl">MINING POOL</div>
+          <div class="pool-grid">
+            <div class="pool-card active" onclick="selectPool(this)">
+              <div class="pool-name">⚡ Ocean Pool</div>
+              <div class="pool-meta mono">TIDES · Non-custodial</div>
+              <div class="pool-fee">0% fee</div>
+            </div>
+            <div class="pool-card" onclick="selectPool(this)">
+              <div class="pool-name">🌊 ViaBTC</div>
+              <div class="pool-meta mono">PPLNS · Global</div>
+              <div class="pool-fee">2% fee</div>
+            </div>
+            <div class="pool-card" onclick="selectPool(this)">
+              <div class="pool-name">🔵 Braiins</div>
+              <div class="pool-meta mono">FPPS+ · Stratum V2</div>
+              <div class="pool-fee">2% fee</div>
+            </div>
+            <div class="pool-card" onclick="selectPool(this)">
+              <div class="pool-name">👻 Phantom</div>
+              <div class="pool-meta mono">SOLO · Self-hosted</div>
+              <div class="pool-fee">0% fee</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earnings -->
+        <div style="padding:14px 16px 0" class="fiu fiu-4">
+          <div class="section-lbl">PROJECTED EARNINGS</div>
+          <div class="earnings-grid">
+            <div class="earn-card">
+              <div class="earn-val c-amber" id="earn-hr">12</div>
+              <div class="earn-lbl">sats/hr</div>
+            </div>
+            <div class="earn-card">
+              <div class="earn-val c-amber" id="earn-day">288</div>
+              <div class="earn-lbl">sats/day</div>
+            </div>
+            <div class="earn-card">
+              <div class="earn-val c-amber" id="earn-mo">8,640</div>
+              <div class="earn-lbl">sats/month</div>
+            </div>
+            <div class="earn-card">
+              <div class="earn-val c-green" id="earn-usd-hr">$0.01</div>
+              <div class="earn-lbl">USD/hr</div>
+            </div>
+            <div class="earn-card">
+              <div class="earn-val c-green" id="earn-usd-day">$0.28</div>
+              <div class="earn-lbl">USD/day</div>
+            </div>
+            <div class="earn-card">
+              <div class="earn-val c-green" id="earn-usd-mo">$8.42</div>
+              <div class="earn-lbl">USD/month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thermals -->
+        <div style="padding:14px 16px 0" class="fiu fiu-5">
+          <div class="section-lbl">THERMAL MANAGEMENT</div>
+          <div class="thermal-grid">
+            <div class="thermal-item">
+              <div class="thermal-name">CPU CORE</div>
+              <div class="thermal-temp c-amber" id="thermal-cpu">58°C</div>
+              <div class="thermal-bar"><div class="thermal-fill" id="thermal-cpu-bar" style="width:58%;background:linear-gradient(90deg,var(--green),var(--amber))"></div></div>
+            </div>
+            <div class="thermal-item">
+              <div class="thermal-name">GPU/NPU</div>
+              <div class="thermal-temp c-amber" id="thermal-gpu">52°C</div>
+              <div class="thermal-bar"><div class="thermal-fill" id="thermal-gpu-bar" style="width:52%;background:linear-gradient(90deg,var(--green),var(--amber))"></div></div>
+            </div>
+            <div class="thermal-item">
+              <div class="thermal-name">BATTERY</div>
+              <div class="thermal-temp c-green" id="thermal-bat">34°C</div>
+              <div class="thermal-bar"><div class="thermal-fill" id="thermal-bat-bar" style="width:34%;background:var(--green)"></div></div>
+            </div>
+            <div class="thermal-item">
+              <div class="thermal-name">CHASSIS</div>
+              <div class="thermal-temp c-green" id="thermal-cha">41°C</div>
+              <div class="thermal-bar"><div class="thermal-fill" id="thermal-cha-bar" style="width:41%;background:var(--green)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stratum log -->
+        <div style="padding:14px 16px 20px" class="fiu fiu-6">
+          <div class="section-lbl">STRATUM LOG</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:12px;font-family:var(--f-mono);font-size:9px;color:var(--t2);line-height:2" id="stratum-log">
+            <div><span class="c-green">✓</span> Connected to ocean.xyz:3333 via Stratum V2</div>
+            <div><span class="c-cipher">→</span> New job #a3f9 received · diff 1024K</div>
+            <div><span class="c-amber">⛏</span> Share submitted · <span class="c-green">accepted</span></div>
+            <div><span class="c-cipher">→</span> New job #b2e1 received · diff 1024K</div>
+            <div class="c-amber">⊕ Block #879,421 found by pool!</div>
+          </div>
+        </div>
+
+      </div><!-- /scroll -->
+    </div><!-- /mining -->
+
+    <!-- ══════════════════════════════
+         NODE COMMAND CENTER
+         ══════════════════════════════ -->
+    <div id="node" class="view">
+      <div class="node-bg"></div>
+      <div class="scroll">
+        <div class="sh">
+          <div class="sh-back" onclick="nav('home')">←</div>
+          <div class="sh-title">🔗 Bitcoin Node</div>
+          <div class="sh-action">⋯</div>
+        </div>
+
+        <!-- Node hero metrics -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 16px 14px" class="fiu">
+          <div class="metric" style="border-color:rgba(16,185,129,0.2)">
+            <div class="metric-val c-green display" id="node-height">#879,421</div>
+            <div class="metric-lbl">Block Height</div>
+            <div class="metric-delta c-green">+1 now</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val c-cipher">24</div>
+            <div class="metric-lbl">Peers</div>
+            <div class="metric-delta c-cipher">8 inbound</div>
+          </div>
+          <div class="metric" style="border-color:rgba(247,183,49,0.2)">
+            <div class="metric-val c-amber">142MB</div>
+            <div class="metric-lbl">Mempool</div>
+            <div class="metric-delta" style="color:var(--plasma)">↑ high</div>
+          </div>
+        </div>
+
+        <!-- Block stream -->
+        <div style="padding:0 16px 14px" class="fiu fiu-2">
+          <div class="section-lbl">LIVE BLOCK STREAM</div>
+          <div class="block-stream">
+            <div class="block-row" id="block-row">
+              <div class="block-item new-block"><div class="block-num">879,421</div><div class="block-txs">3,242 tx</div><div class="block-size">1.8 MB</div></div>
+              <div class="block-item"><div class="block-num">879,420</div><div class="block-txs">2,884 tx</div><div class="block-size">1.6 MB</div></div>
+              <div class="block-item"><div class="block-num">879,419</div><div class="block-txs">3,102 tx</div><div class="block-size">1.7 MB</div></div>
+              <div class="block-item"><div class="block-num">879,418</div><div class="block-txs">2,991 tx</div><div class="block-size">1.5 MB</div></div>
+              <div class="block-item"><div class="block-num">879,417</div><div class="block-txs">3,456 tx</div><div class="block-size">1.9 MB</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mempool visualization -->
+        <div style="padding:0 16px 14px" class="fiu fiu-3">
+          <div class="section-lbl">MEMPOOL — FEE HISTOGRAM</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);overflow:hidden">
+            <canvas id="mempool-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Lightning node -->
+        <div style="padding:0 16px 14px" class="fiu fiu-4">
+          <div class="section-lbl">LIGHTNING NODE · PUBLIC</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div>
+                <div style="font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--cipher)">phantom-node-01</div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-top:2px">03b8f4a2...c91d@node.phantom.os:9735</div>
+              </div>
+              <span class="tag cipher">⚡ ROUTING</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-bottom:4px">LOCAL BALANCE</div>
+                <div style="font-family:var(--f-mono);font-size:14px;font-weight:700;color:var(--cipher)">572,400 sats</div>
+                <div class="pbar" style="margin-top:6px"><div class="pbar-fill cipher" style="width:68%"></div></div>
+              </div>
+              <div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-bottom:4px">REMOTE BALANCE</div>
+                <div style="font-family:var(--f-mono);font-size:14px;font-weight:700" style="color:var(--violet-hi)">270,000 sats</div>
+                <div class="pbar" style="margin-top:6px"><div class="pbar-fill violet" style="width:32%"></div></div>
+              </div>
+              <div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-bottom:2px">ROUTED (24h)</div>
+                <div style="font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--green)">1,242,000 sats</div>
+              </div>
+              <div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-bottom:2px">FEES EARNED</div>
+                <div style="font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--amber)">+420 sats</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peer list -->
+        <div style="padding:0 16px 14px" class="fiu fiu-5">
+          <div class="section-lbl">CONNECTED PEERS</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:10px 14px">
+            <div class="peer-item">
+              <div class="peer-flag">🇩🇪</div>
+              <div class="peer-info"><div class="peer-addr">192.168.1.x → 2a01:4f8:...</div><div class="peer-meta">Version: /Satoshi:27.0.0/ · Outbound</div></div>
+              <div class="peer-ping c-green">12ms</div>
+            </div>
+            <div class="peer-item">
+              <div class="peer-flag">🇺🇸</div>
+              <div class="peer-info"><div class="peer-addr">45.33.x.x → tor hidden</div><div class="peer-meta">Version: /Satoshi:26.1.0/ · Inbound</div></div>
+              <div class="peer-ping c-green">89ms</div>
+            </div>
+            <div class="peer-item">
+              <div class="peer-flag">🇳🇱</div>
+              <div class="peer-info"><div class="peer-addr">2.57.x.x → onion v3</div><div class="peer-meta">Version: /Satoshi:27.0.0/ · Outbound</div></div>
+              <div class="peer-ping c-amber">134ms</div>
+            </div>
+            <div class="peer-item">
+              <div class="peer-flag">🇸🇬</div>
+              <div class="peer-info"><div class="peer-addr">103.x.x.x → clearnet</div><div class="peer-meta">Version: /Satoshi:25.2.0/ · Outbound</div></div>
+              <div class="peer-ping c-green">62ms</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IBD / sync bar -->
+        <div style="padding:0 16px 20px" class="fiu fiu-6">
+          <div class="section-lbl">INITIAL BLOCK DOWNLOAD</div>
+          <div style="background:var(--surface);border:1px solid rgba(16,185,129,0.2);border-radius:var(--r3);padding:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font-family:var(--f-mono);font-size:10px;color:var(--t0)">Sync Status</span>
+              <span style="font-family:var(--f-mono);font-size:10px;color:var(--green)">99.8% · COMPLETE</span>
+            </div>
+            <div class="pbar" style="height:6px"><div class="pbar-fill green" style="width:99.8%"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px">
+              <span style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">879,421 / 879,583 blocks</span>
+              <span style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">~2.4 GB remaining · 45min</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /scroll -->
+    </div><!-- /node -->
+
+    <!-- ══════════════════════════════
+         WALLET
+         ══════════════════════════════ -->
+    <div id="wallet" class="view">
+      <div class="wallet-bg"></div>
+      <div class="wallet-header-area">
+        <div class="wh-top">
+          <div class="sh-back" onclick="nav('home')">←</div>
+          <div class="sh-title">Phantom Wallet</div>
+          <div class="sh-action">⋯</div>
+        </div>
+        <div class="portfolio-card fiu">
+          <div class="portfolio-lbl">TOTAL PORTFOLIO</div>
+          <div class="portfolio-btc display">0.00842 <span style="font-size:14px;color:var(--amber)">BTC</span></div>
+          <div class="portfolio-usd">≈ $820.58 · 842,000 sats</div>
+          <div class="portfolio-actions">
+            <div class="p-action primary" onclick="openPay()">⚡ Send</div>
+            <div class="p-action sec">↙ Receive</div>
+            <div class="p-action sec">⇄ Swap</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll" style="position:relative;z-index:1">
+
+        <!-- Streaming payment indicator -->
+        <div style="margin:0 16px 14px;padding:12px 14px;background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3)" class="fiu">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span class="live"><div class="live-dot"></div><span style="font-family:var(--f-mono);font-size:9px;color:var(--cipher)">STREAMING PAYMENT</span></span>
+            <span style="font-family:var(--f-mono);font-size:9px;color:var(--amber)">⚡ 1 sat/sec</span>
+          </div>
+          <div style="height:5px;background:var(--b0);border-radius:3px;overflow:hidden">
+            <div style="height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cipher),var(--violet-hi));animation:streamPay 10s linear infinite"></div>
+          </div>
+          <style>@keyframes streamPay{0%{width:0%}100%{width:100%}}</style>
+          <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-top:5px">→ podcast.stream · Session: 2h14m · Total: 8,040 sats</div>
+        </div>
+
+        <!-- Assets -->
+        <div style="padding:0 16px 14px" class="fiu fiu-2">
+          <div class="section-lbl">ASSETS</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:10px 14px">
+            <div class="asset-row">
+              <div class="asset-icon" style="background:var(--amber-dim)">₿</div>
+              <div class="asset-info"><div class="asset-name">Bitcoin</div><div class="asset-sub mono">On-chain · 0.00442 BTC</div></div>
+              <div class="asset-vals"><div class="asset-val c-amber">$430.50</div><div class="asset-chg c-green">▲ +2.4%</div></div>
+            </div>
+            <div class="asset-row">
+              <div class="asset-icon" style="background:var(--cipher-dim)">⚡</div>
+              <div class="asset-info"><div class="asset-name">Lightning</div><div class="asset-sub mono">3 channels · 84,200 sats</div></div>
+              <div class="asset-vals"><div class="asset-val c-cipher">$82.02</div><div class="asset-chg c-green">▲ routing</div></div>
+            </div>
+            <div class="asset-row" style="border-bottom:none">
+              <div class="asset-icon" style="background:var(--violet-dim)">🔵</div>
+              <div class="asset-info"><div class="asset-name">Liquid BTC</div><div class="asset-sub mono">Confidential · 0.00108 L-BTC</div></div>
+              <div class="asset-vals"><div class="asset-val" style="color:var(--violet-hi)">$105.24</div><div class="asset-chg c-green">▲ +2.4%</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lightning channels -->
+        <div style="padding:0 16px 14px" class="fiu fiu-3">
+          <div class="section-lbl">LIGHTNING CHANNELS</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);overflow:hidden">
+            <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--b0);cursor:pointer">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--cipher-dim);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:14px">⚡</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">ACINQ · Phoenix</div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-top:2px">500,000 sats capacity</div>
+                <div class="pbar" style="margin-top:5px"><div class="pbar-fill gradient" style="width:72%"></div></div>
+              </div>
+              <div style="text-align:right"><div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher)">360k / 500k</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--b0);cursor:pointer">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--blue-dim);border:1px solid rgba(59,130,246,0.3);display:flex;align-items:center;justify-content:center;font-size:14px">🔵</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Breez · Mobile</div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-top:2px">250,000 sats capacity</div>
+                <div class="pbar" style="margin-top:5px"><div class="pbar-fill cipher" style="width:45%"></div></div>
+              </div>
+              <div style="text-align:right"><div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher)">113k / 250k</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--violet-dim);border:1px solid rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;font-size:14px">👻</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Self · Phantom Node</div>
+                <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);margin-top:2px">100,000 sats capacity</div>
+                <div class="pbar" style="margin-top:5px"><div class="pbar-fill amber" style="width:90%"></div></div>
+              </div>
+              <div style="text-align:right"><div style="font-family:var(--f-mono);font-size:10px;color:var(--amber)">90k / 100k</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transactions -->
+        <div style="padding:0 16px 14px" class="fiu fiu-4">
+          <div class="section-lbl">RECENT ACTIVITY</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:10px 14px">
+            <div class="tx-row"><div class="tx-icon" style="background:var(--cipher-dim)">⚡</div><div class="tx-body"><div class="tx-label">Zap · @alice</div><div class="tx-meta">Lightning · 2m</div></div><div><div class="tx-amount c-plasma">−210 sats</div><div class="tx-usd">$0.20</div></div></div>
+            <div class="tx-row"><div class="tx-icon" style="background:var(--green-dim)">↙</div><div class="tx-body"><div class="tx-label">Routing income</div><div class="tx-meta">LN node · 1h</div></div><div><div class="tx-amount c-green">+420 sats</div><div class="tx-usd">$0.41</div></div></div>
+            <div class="tx-row"><div class="tx-icon" style="background:var(--amber-dim)">⛏</div><div class="tx-body"><div class="tx-label">Mining payout</div><div class="tx-meta">Ocean Pool · 6h</div></div><div><div class="tx-amount c-amber">+288 sats</div><div class="tx-usd">$0.28</div></div></div>
+            <div class="tx-row"><div class="tx-icon" style="background:var(--plasma-dim)">↗</div><div class="tx-body"><div class="tx-label">Atomic swap · L-BTC</div><div class="tx-meta">Cross-chain · 1d</div></div><div><div class="tx-amount c-plasma">−100k sats</div><div class="tx-usd">$97.42</div></div></div>
+            <div class="tx-row" style="border-bottom:none"><div class="tx-icon" style="background:var(--green-dim)">₿</div><div class="tx-body"><div class="tx-label">Received on-chain</div><div class="tx-meta">0 conf · 2d</div></div><div><div class="tx-amount c-green">+500k sats</div><div class="tx-usd">$487.10</div></div></div>
+          </div>
+        </div>
+
+        <div style="height:90px"></div>
+      </div>
+    </div><!-- /wallet -->
+
+    <!-- ══════════════════════════════
+         MESSAGES
+         ══════════════════════════════ -->
+    <div id="messages" class="view">
+      <div class="msg-header">
+        <div class="sh-back" onclick="nav('home')">←</div>
+        <div class="sh-title">Encrypted Comms</div>
+        <div class="sh-action">✎</div>
+      </div>
+      <div class="scroll">
+        <div class="did-strip fiu">
+          <div class="did-icon">🪪</div>
+          <div><div style="font-family:var(--f-mono);font-size:8px;color:var(--violet-hi);letter-spacing:0.1em">DECENTRALIZED IDENTITY</div><div class="did-addr">did:key:z6Mkgh...qYc2 · Ed25519</div></div>
+          <div class="did-verified">VERIFIED ✓</div>
+        </div>
+        <!-- Encryption legend -->
+        <div style="margin:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap" class="fiu fiu-2">
+          <span class="tag green">XChaCha20</span>
+          <span class="tag cipher">X25519 ECDH</span>
+          <span class="tag violet">Forward Secrecy</span>
+          <span class="tag amber">BOLT12 Offers</span>
+        </div>
+        <div class="fiu fiu-3">
+          <div class="chat-row" onclick="openPay()"><div class="chat-ava online" style="background:linear-gradient(135deg,rgba(0,232,192,0.2),rgba(0,232,192,0.04));border-color:var(--b2)">A</div><div class="chat-content"><div class="chat-name">alice@nostr.io <span class="tag cipher" style="font-size:7px">E2E</span></div><div class="chat-preview">⚡ Zapped 210 sats — thx for the alpha!</div></div><div class="chat-meta"><div class="chat-time">2m</div><div class="chat-badge">1</div></div></div>
+          <div class="chat-row"><div class="chat-ava" style="background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(124,58,237,0.04));border-color:rgba(124,58,237,0.3)">B</div><div class="chat-content"><div class="chat-name">bob.btc <span class="tag violet" style="font-size:7px">E2E</span></div><div class="chat-preview">🔒 [ChaCha20 · sealed-box encrypted]</div></div><div class="chat-meta"><div class="chat-time">14m</div><div class="chat-badge">2</div></div></div>
+          <div class="chat-row" onclick="openPay()"><div class="chat-ava online" style="background:linear-gradient(135deg,rgba(255,60,110,0.2),rgba(255,60,110,0.04));border-color:rgba(255,60,110,0.3)">C</div><div class="chat-content"><div class="chat-name">carol.lightning <span class="tag cipher" style="font-size:7px">E2E</span></div><div class="chat-preview">streaming 1 sat/min since 2h ago</div></div><div class="chat-meta"><div class="chat-time">1h</div></div></div>
+          <div class="chat-row"><div class="chat-ava" style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(16,185,129,0.04));border-color:rgba(16,185,129,0.3)">N</div><div class="chat-content"><div class="chat-name">phantom-node <span class="tag green" style="font-size:7px">LOCAL</span></div><div class="chat-preview">Channel update: ACINQ balance 360k</div></div><div class="chat-meta"><div class="chat-time">3h</div></div></div>
+          <div class="chat-row"><div class="chat-ava" style="background:linear-gradient(135deg,rgba(247,183,49,0.2),rgba(247,183,49,0.04));border-color:rgba(247,183,49,0.3)">⛏</div><div class="chat-content"><div class="chat-name">Ocean Pool <span class="tag amber" style="font-size:7px">SYS</span></div><div class="chat-preview">Payout: 288 sats → lightning address</div></div><div class="chat-meta"><div class="chat-time">6h</div></div></div>
+          <div class="chat-row"><div class="chat-ava" style="background:linear-gradient(135deg,rgba(0,232,192,0.1),rgba(124,58,237,0.1));border-color:var(--b1)">👥</div><div class="chat-content"><div class="chat-name">CipherPunk DAO <span class="tag violet" style="font-size:7px">E2E</span></div><div class="chat-preview">Proposal #24: Extend capacity limits</div></div><div class="chat-meta"><div class="chat-time">1d</div></div></div>
+        </div>
+        <!-- Cipher info card -->
+        <div style="margin:12px 16px 20px;padding:14px;background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3)" class="fiu fiu-4">
+          <div class="section-lbl">ENCRYPTION STACK</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div><div style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">Transport</div><div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher);margin-top:2px">Noise_XK_secp256k1</div></div>
+            <div><div style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">Messages</div><div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher);margin-top:2px">XChaCha20-Poly1305</div></div>
+            <div><div style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">Key Exchange</div><div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher);margin-top:2px">X25519 ECDH</div></div>
+            <div><div style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">Payments</div><div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher);margin-top:2px">BOLT12 Offers</div></div>
+          </div>
+        </div>
+        <div style="height:40px"></div>
+      </div>
+    </div><!-- /messages -->
+
+    <!-- ══════════════════════════════
+         NOSTR FEED
+         ══════════════════════════════ -->
+    <div id="feed" class="view">
+      <div class="sh" style="padding-bottom:8px">
+        <div class="sh-back" onclick="nav('home')">←</div>
+        <div class="sh-title">Nostr Protocol</div>
+        <div class="sh-action">✎</div>
+      </div>
+      <div class="scroll">
+        <div class="relay-bar fiu">
+          <span class="live"><div class="live-dot"></div><span class="relay-url">wss://relay.phantom.os</span></span>
+          <span class="relay-peers">4 relays · 24 peers</span>
+        </div>
+        <div class="filter-scroll fiu fiu-2">
+          <div class="fc on">Global</div>
+          <div class="fc">Following</div>
+          <div class="fc">⚡ Zapped</div>
+          <div class="fc">🔒 Encrypted</div>
+          <div class="fc">⛏ Mining</div>
+          <div class="fc">📡 Nodes</div>
+        </div>
+        <!-- Posts -->
+        <div class="post fiu fiu-3">
+          <div class="post-hdr"><div class="post-ava" style="background:linear-gradient(135deg,rgba(247,183,49,0.2),rgba(247,183,49,0.04))">₿</div><div class="post-meta-info"><div class="post-author">nakamoto.btc <span>⚡</span></div><div class="post-ts">4 min ago</div></div><div class="post-relay-tag">nostr</div></div>
+          <div class="post-body">The Lightning Network just hit a new ATH for total capacity — 5,420 BTC. Micropayments are eating PayPal's lunch. The sovereign internet is here. <span class="ht">#Bitcoin</span> <span class="ht">#Lightning</span> <span class="mn">@unstoppable</span></div>
+          <div class="post-actions"><div class="pa reply">💬 <span>24</span></div><div class="pa boost">↺ <span>18</span></div><div class="pa zap" onclick="zap(this,'8400')">⚡ <span>8.4k</span></div></div>
+        </div>
+        <div class="post fiu fiu-4">
+          <div class="post-hdr"><div class="post-ava" style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(16,185,129,0.04))">⛏</div><div class="post-meta-info"><div class="post-author">sovereign.miner <span>✓</span></div><div class="post-ts">18 min ago</div></div><div class="post-relay-tag">nostr</div></div>
+          <div class="post-body">Running PhantomOS on 3 Pixels. Each one mines passively — 35% spare CPU, 0% battery drain on charge. Earned 2,400 sats this week just leaving them on the counter. This is the way. <span class="ht">#PhantomOS</span> <span class="ht">#SovereignMining</span></div>
+          <div class="post-actions"><div class="pa reply">💬 <span>42</span></div><div class="pa boost">↺ <span>87</span></div><div class="pa zap" onclick="zap(this,'21000')">⚡ <span>21k</span></div></div>
+        </div>
+        <div class="post fiu fiu-5">
+          <div class="post-hdr"><div class="post-ava" style="background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(124,58,237,0.04))">🔐</div><div class="post-meta-info"><div class="post-author">alice.lightning <span>⚡</span></div><div class="post-ts">32 min ago</div></div><div class="post-relay-tag" style="background:var(--violet-dim);color:var(--violet-hi)">paid</div></div>
+          <div class="post-body" style="position:relative">
+            <div style="filter:blur(5px);pointer-events:none;user-select:none;color:var(--t2)">DeFi alpha about an upcoming protocol on RGB that's going to change everything. The team behind it is...</div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+              <div onclick="openPay()" style="background:var(--cipher);color:var(--void);padding:8px 18px;border-radius:100px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 20px rgba(0,232,192,0.3)">⚡ Unlock · 500 sats</div>
+            </div>
+          </div>
+          <div class="post-actions"><div class="pa">💬 <span>—</span></div><div class="pa">↺ <span>—</span></div><div class="pa zap">⚡ <span>500</span></div></div>
+        </div>
+        <div class="post fiu fiu-6">
+          <div class="post-hdr"><div class="post-ava" style="background:linear-gradient(135deg,rgba(255,60,110,0.2),rgba(255,60,110,0.04))">🎙</div><div class="post-meta-info"><div class="post-author">bitcoin.podcast <span>⚡</span></div><div class="post-ts">1h ago</div></div><div class="post-relay-tag" style="background:var(--plasma-dim);color:var(--plasma)">stream</div></div>
+          <div class="post-body">🎙 LIVE: "Sovereign Computing in 2025 — PhantomOS Deep Dive" · Value4Value · 1 sat/min <span class="ht">#Podcasting20</span> <span class="ht">#V4V</span></div>
+          <div style="margin:0 14px 10px;padding:10px 12px;background:var(--elevated);border-radius:var(--r2);display:flex;align-items:center;gap:10px">
+            <div onclick="openPay()" style="width:32px;height:32px;background:var(--cipher);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;flex-shrink:0">▶</div>
+            <div style="flex:1"><div style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">STREAMING · 1 SAT/MIN · 1h 14m</div><div class="pbar" style="margin-top:5px"><div class="pbar-fill cipher" style="width:45%"></div></div></div>
+            <div style="font-family:var(--f-mono);font-size:10px;color:var(--cipher)">⚡ 74 sats</div>
+          </div>
+          <div class="post-actions"><div class="pa reply">💬 <span>14</span></div><div class="pa boost">↺ <span>56</span></div><div class="pa zap" onclick="zap(this,'5000')">⚡ <span>88k</span></div></div>
+        </div>
+        <div style="height:60px"></div>
+      </div>
+    </div><!-- /feed -->
+
+    <!-- ══════════════════════════════
+         SYSTEM MONITOR
+         ══════════════════════════════ -->
+    <div id="system" class="view">
+      <div class="sh">
+        <div class="sh-back" onclick="nav('home')">←</div>
+        <div class="sh-title">⚙ System Kernel</div>
+        <div class="sh-action">📋</div>
+      </div>
+      <div class="scroll">
+
+        <!-- CPU sparkline -->
+        <div style="padding:0 16px 14px" class="fiu">
+          <div class="section-lbl">CPU HISTORY (60s)</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);overflow:hidden">
+            <canvas id="cpu-canvas" height="90"></canvas>
+          </div>
+        </div>
+
+        <!-- System metrics -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 16px 14px" class="fiu fiu-2">
+          <div class="metric">
+            <div class="metric-val c-amber" id="sys-cpu">62%</div>
+            <div class="metric-lbl">CPU</div>
+            <div class="metric-delta" style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">8 cores</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val c-cipher" id="sys-ram">48%</div>
+            <div class="metric-lbl">RAM</div>
+            <div class="metric-delta" style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">6/12 GB</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val c-green" id="sys-storage">72%</div>
+            <div class="metric-lbl">Storage</div>
+            <div class="metric-delta" style="font-family:var(--f-mono);font-size:8px;color:var(--t2)">180/256 GB</div>
+          </div>
+        </div>
+
+        <!-- Kernel info -->
+        <div style="padding:0 16px 14px" class="fiu fiu-3">
+          <div class="section-lbl">KERNEL</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:13px 14px;font-family:var(--f-mono)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:9px">
+              <div><span style="color:var(--t2)">Version</span><br><span style="color:var(--cipher)">phantom-6.1.84-hardened</span></div>
+              <div><span style="color:var(--t2)">Arch</span><br><span style="color:var(--cipher)">aarch64 · ARMv9-A</span></div>
+              <div><span style="color:var(--t2)">Uptime</span><br><span style="color:var(--cipher)">14d 6h 32m</span></div>
+              <div><span style="color:var(--t2)">Entropy</span><br><span style="color:var(--cipher)">4096 bits · TRNG</span></div>
+              <div><span style="color:var(--t2)">ASLR</span><br><span style="color:var(--green)">Level 3 · Active</span></div>
+              <div><span style="color:var(--t2)">SELinux</span><br><span style="color:var(--green)">Enforcing</span></div>
+              <div><span style="color:var(--t2)">grsecurity</span><br><span style="color:var(--green)">Patched · Active</span></div>
+              <div><span style="color:var(--t2)">Secure Boot</span><br><span style="color:var(--green)">Verified ✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Process list -->
+        <div style="padding:0 16px 14px" class="fiu fiu-4">
+          <div class="section-lbl">TOP PROCESSES</div>
+          <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);padding:10px 14px">
+            <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--b0);margin-bottom:6px">
+              <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);flex:1">PROCESS</div>
+              <div style="font-family:var(--f-mono);font-size:8px;color:var(--amber);width:36px;text-align:right">CPU</div>
+              <div style="font-family:var(--f-mono);font-size:8px;color:var(--cipher);width:36px;text-align:right">RAM</div>
+              <div style="font-family:var(--f-mono);font-size:8px;color:var(--t2);width:24px;text-align:center">SBX</div>
+            </div>
+            <div class="process-row"><div class="proc-name">phantom-miner</div><div class="proc-cpu" id="p1-cpu">34%</div><div class="proc-mem">280 MB</div><div class="proc-sand" style="background:var(--green-dim);color:var(--green)">🔒</div></div>
+            <div class="process-row"><div class="proc-name">bitcoind</div><div class="proc-cpu">12%</div><div class="proc-mem">1.2 GB</div><div class="proc-sand" style="background:var(--green-dim);color:var(--green)">🔒</div></div>
+            <div class="process-row"><div class="proc-name">lnd (lightning)</div><div class="proc-cpu">4%</div><div class="proc-mem">210 MB</div><div class="proc-sand" style="background:var(--green-dim);color:var(--green)">🔒</div></div>
+            <div class="process-row"><div class="proc-name">phantom-ui</div><div class="proc-cpu">6%</div><div class="proc-mem">180 MB</div><div class="proc-sand" style="background:var(--green-dim);color:var(--green)">🔒</div></div>
+            <div class="process-row"><div class="proc-name">nostr-relay</div><div class="proc-cpu">2%</div><div class="proc-mem">42 MB</div><div class="proc-sand" style="background:var(--green-dim);color:var(--green)">🔒</div></div>
+            <div class="process-row"><div class="proc-name">tor-daemon</div><div class="proc-cpu">1%</div><div class="proc-mem">38 MB</div><div class="proc-sand" style="background:var(--green-dim);color:var(--green)">🔒</div></div>
+            <div class="process-row"><div class="proc-name">phantom-kernel</div><div class="proc-cpu">3%</div><div class="proc-mem">64 MB</div><div class="proc-sand" style="background:var(--violet-dim);color:var(--violet-hi)">🛡</div></div>
+          </div>
+        </div>
+
+        <!-- Sandbox status -->
+        <div style="padding:0 16px 20px" class="fiu fiu-5">
+          <div class="section-lbl">APP SANDBOX STATUS</div>
+          <div style="background:var(--surface);border:1px solid rgba(16,185,129,0.2);border-radius:var(--r3);padding:14px;display:flex;align-items:center;gap:14px">
+            <div style="font-size:32px">🛡</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--green)">All Sandboxes Secure</div>
+              <div style="font-family:var(--f-mono);font-size:9px;color:var(--t2);margin-top:3px">7 processes isolated · 0 violations · 14d runtime</div>
+              <div style="font-family:var(--f-mono);font-size:8px;color:var(--t3);margin-top:2px">Last integrity check: 42 seconds ago</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /system -->
+
+    <!-- ══════════════════════════════
+         SETTINGS
+         ══════════════════════════════ -->
+    <div id="settings" class="view">
+      <div class="sh">
+        <div class="sh-back" onclick="nav('home')">←</div>
+        <div class="sh-title">Privacy & Security</div>
+        <div class="sh-action">?</div>
+      </div>
+      <div class="scroll">
+
+        <!-- Privacy ring -->
+        <div class="priv-ring-card fiu">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 90 90"><circle class="ring-track" cx="45" cy="45" r="38"/><circle class="ring-arc" cx="45" cy="45" r="38" stroke-dasharray="238.76" stroke-dashoffset="4.78"/></svg>
+            <div class="ring-center"><div class="ring-num">98</div><div class="ring-grade-lbl">PHANTOM</div></div>
+          </div>
+          <div class="priv-ring-info">
+            <div class="priv-ring-title">Privacy Score</div>
+            <div style="font-family:var(--f-mono);font-size:9px;color:var(--t2);line-height:1.7;margin-top:3px">Maximum privacy grade.<br>Kernel hardening active.<br>Zero telemetry.</div>
+            <div class="priv-feats">
+              <span class="tag cipher">E2E</span><span class="tag green">TOR</span>
+              <span class="tag violet">DID</span><span class="tag amber">HSM</span>
+              <span class="tag blue">ASLR3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sgroup fiu fiu-2">
+          <div class="sgroup-lbl">Security</div>
+          <div class="srow"><div class="srow-icon" style="background:var(--cipher-dim)">🔒</div><div class="srow-info"><div class="srow-name">Full Disk Encryption</div><div class="srow-desc">AES-256-GCM · Hardware keystore · TEE</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--cipher-dim)">🧬</div><div class="srow-info"><div class="srow-name">Biometric Authentication</div><div class="srow-desc">In-display fingerprint · Secure Enclave</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--violet-dim)">🛡</div><div class="srow-info"><div class="srow-name">Kernel Hardening</div><div class="srow-desc">grsecurity · PaX · ASLR level 3</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--green-dim)">✅</div><div class="srow-info"><div class="srow-name">Verified Boot</div><div class="srow-desc">dm-verity · Tamper detection active</div></div><div class="srow-ctrl"><span class="srow-val">Active</span></div></div>
+        </div>
+
+        <div class="sgroup fiu fiu-3">
+          <div class="sgroup-lbl">Network Privacy</div>
+          <div class="srow"><div class="srow-icon" style="background:rgba(0,0,0,0.3)">🧅</div><div class="srow-info"><div class="srow-name">Tor Network</div><div class="srow-desc">All traffic · Circuit refresh: 10min</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--blue-dim)">🔐</div><div class="srow-info"><div class="srow-name">DNS over HTTPS</div><div class="srow-desc">NextDNS · Hardened resolver</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--plasma-dim)">📍</div><div class="srow-info"><div class="srow-name">GPS / Location</div><div class="srow-desc">Fake GPS · Randomized MAC</div></div><div class="srow-ctrl"><div class="toggle" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--amber-dim)">📡</div><div class="srow-info"><div class="srow-name">Airplane Mode Override</div><div class="srow-desc">Hardware kill switches enabled</div></div><div class="srow-ctrl"><div class="toggle" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+        </div>
+
+        <div class="sgroup fiu fiu-4">
+          <div class="sgroup-lbl">Bitcoin & Identity</div>
+          <div class="srow"><div class="srow-icon" style="background:var(--violet-dim)">🪪</div><div class="srow-info"><div class="srow-name">Decentralized Identity</div><div class="srow-desc">did:key:z6Mkgh...qYc2 · W3C DID</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--amber-dim)">₿</div><div class="srow-info"><div class="srow-name">Hardware Wallet</div><div class="srow-desc">ColdCard MK4 · BIP-85 seeds</div></div><div class="srow-ctrl"><span class="srow-val">Connected</span></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--cipher-dim)">⛏</div><div class="srow-info"><div class="srow-name">Mining Privacy</div><div class="srow-desc">Stratum V2 · No hash reveal</div></div><div class="srow-ctrl"><div class="toggle on" onclick="toggleThis(this)"><div class="toggle-thumb"></div></div></div></div>
+          <div class="srow"><div class="srow-icon" style="background:var(--green-dim)">🔑</div><div class="srow-info"><div class="srow-name">HSM Key Storage</div><div class="srow-desc">TrustZone · Never leave secure world</div></div><div class="srow-ctrl"><span class="srow-val">Active</span></div></div>
+        </div>
+        <div style="height:60px"></div>
+      </div>
+    </div><!-- /settings -->
+
+    <!-- ══════════════════════════════
+         APP STORE
+         ══════════════════════════════ -->
+    <div id="store" class="view">
+      <div class="sh">
+        <div class="sh-back" onclick="nav('home')">←</div>
+        <div class="sh-title">Phantom Store</div>
+        <div class="sh-action">🔍</div>
+      </div>
+      <div class="scroll">
+        <div class="featured-banner fiu" onclick="">
+          <div class="featured-glow"></div>
+          <div class="featured-content">
+            <div class="featured-eyebrow">⚡ EDITOR'S CHOICE</div>
+            <div class="featured-title">CipherStream<br>Pro</div>
+            <div class="featured-desc">Pay-per-second streaming with Lightning micropayments. V4V model.</div>
+          </div>
+          <div class="featured-btn" onclick="installApp(this)">GET FREE</div>
+        </div>
+        <div class="store-sec fiu fiu-2">
+          <div class="store-sec-hdr"><div class="store-sec-title">⚡ Lightning Native</div><div class="store-see-all">See all</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(0,232,192,0.15),rgba(0,232,192,0.04))">📡</div><div class="app-row-body"><div class="app-row-name">Nostr Client+</div><div class="app-row-desc">Decentralized social · Zaps</div><div class="app-row-tags"><span class="tag cipher">⚡ LN</span><span class="tag green">E2E</span><span class="tag violet">Web3</span></div></div><div class="get-btn" onclick="installApp(this)">GET</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(247,183,49,0.15),rgba(247,183,49,0.04))">🎙</div><div class="app-row-body"><div class="app-row-name">Podcasting 2.0</div><div class="app-row-desc">Value4Value · Streaming sats</div><div class="app-row-tags"><span class="tag amber">V4V</span><span class="tag cipher">⚡ LN</span></div></div><div class="get-btn" onclick="installApp(this)">GET</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(124,58,237,0.04))">🏪</div><div class="app-row-body"><div class="app-row-name">BTCPay Terminal</div><div class="app-row-desc">PoS system · BOLT11 invoices</div><div class="app-row-tags"><span class="tag cipher">⚡ LN</span><span class="tag violet">Web3</span></div></div><div class="get-btn" onclick="installApp(this)">$1.99</div></div>
+        </div>
+        <div class="store-sec fiu fiu-3">
+          <div class="store-sec-hdr"><div class="store-sec-title">⛏ Mining Tools</div><div class="store-see-all">See all</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(247,183,49,0.15),rgba(247,183,49,0.04))">📊</div><div class="app-row-body"><div class="app-row-name">Mining Dashboard</div><div class="app-row-desc">Pool stats · Earnings tracker</div><div class="app-row-tags"><span class="tag amber">Mining</span></div></div><div class="get-btn" onclick="installApp(this)">GET</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.04))">🔗</div><div class="app-row-body"><div class="app-row-name">Node Manager</div><div class="app-row-desc">BTC node · LND control panel</div><div class="app-row-tags"><span class="tag green">Node</span><span class="tag cipher">⚡ LN</span></div></div><div class="get-btn" onclick="installApp(this)">GET</div></div>
+        </div>
+        <div class="store-sec fiu fiu-4">
+          <div class="store-sec-hdr"><div class="store-sec-title">🔒 Privacy Tools</div><div class="store-see-all">See all</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(0,0,0,0.4),rgba(0,0,0,0.2))">🧅</div><div class="app-row-body"><div class="app-row-name">Orbot Pro</div><div class="app-row-desc">System-wide Tor routing</div><div class="app-row-tags"><span class="tag green">TOR</span><span class="tag green">E2E</span></div></div><div class="get-btn" onclick="installApp(this)">GET</div></div>
+          <div class="app-row-item"><div class="app-row-ico" style="background:linear-gradient(135deg,rgba(255,60,110,0.15),rgba(255,60,110,0.04))">📸</div><div class="app-row-body"><div class="app-row-name">Metadata Scrubber</div><div class="app-row-desc">EXIF strip · GPS removal</div><div class="app-row-tags"><span class="tag green">Privacy</span></div></div><div class="get-btn" onclick="installApp(this)">GET</div></div>
+        </div>
+        <div style="height:60px"></div>
+      </div>
+    </div><!-- /store -->
+
+    <!-- ══════════════════════════════
+         PAY MODAL
+         ══════════════════════════════ -->
+    <div id="pay-modal" onclick="if(event.target===this)closePay()">
+      <div class="pay-sheet">
+        <div class="pay-handle"></div>
+        <div class="pay-title">⚡ Lightning Payment</div>
+        <div class="pay-recipient">To: <span id="pay-to" class="c-cipher">Scan BOLT11 or LNURL…</span></div>
+        <div class="pay-amount-big" id="pay-display">0</div>
+        <div class="pay-amount-sub" id="pay-sub">sats · ≈ $0.0000 USD</div>
+        <div class="numpad">
+          <div class="nkey" onclick="nk('1')">1</div><div class="nkey" onclick="nk('2')">2</div><div class="nkey" onclick="nk('3')">3</div>
+          <div class="nkey" onclick="nk('4')">4</div><div class="nkey" onclick="nk('5')">5</div><div class="nkey" onclick="nk('6')">6</div>
+          <div class="nkey" onclick="nk('7')">7</div><div class="nkey" onclick="nk('8')">8</div><div class="nkey" onclick="nk('9')">9</div>
+          <div class="nkey" onclick="nk('.')">.</div><div class="nkey" onclick="nk('0')">0</div><div class="nkey" onclick="nk('d')">⌫</div>
+        </div>
+        <button class="pay-btn" onclick="sendPayment()">⚡ Send via Lightning Network</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         SUCCESS OVERLAY
+         ══════════════════════════════ -->
+    <div id="success-overlay" onclick="this.classList.remove('show')">
+      <div class="success-ring">⚡</div>
+      <div class="success-title">SENT</div>
+      <div class="success-detail" id="success-detail">210 sats · $0.20<br>Route: ACINQ → Breez → Dest<br>3 hops · 2 sat fee · 280ms</div>
+    </div>
+
+    <!-- ══════════════════════════════
+         NOTIFICATION DRAWER
+         ══════════════════════════════ -->
+    <div id="notif-drawer">
+      <div class="notif-drawer-hdr">
+        <div class="notif-drawer-title">Notifications</div>
+        <div class="notif-clear-btn" onclick="closeNotif()">Clear</div>
+      </div>
+      <div id="notif-list">
+        <div class="notif-item"><div class="notif-ico" style="background:var(--cipher-dim)">⚡</div><div class="notif-body"><div class="notif-app">LIGHTNING WALLET</div><div class="notif-text">+420 sats routing income from ACINQ channel</div><div class="notif-time">just now</div></div></div>
+        <div class="notif-item"><div class="notif-ico" style="background:var(--amber-dim)">⛏</div><div class="notif-body"><div class="notif-app">PHANTOM MINER</div><div class="notif-text">Mining payout: +288 sats → lightning address</div><div class="notif-time">6h ago</div></div></div>
+        <div class="notif-item"><div class="notif-ico" style="background:var(--green-dim)">🔗</div><div class="notif-body"><div class="notif-app">BITCOIN NODE</div><div class="notif-text">New block #879,421 · 3,242 txs · 10min 22s</div><div class="notif-time">12m ago</div></div></div>
+        <div class="notif-item"><div class="notif-ico" style="background:var(--violet-dim)">🛡</div><div class="notif-body"><div class="notif-app">PHANTOM SECURITY</div><div class="notif-text">Kernel integrity verified · All sandboxes clean</div><div class="notif-time">1h ago</div></div></div>
+      </div>
+    </div>
+
+  </div><!-- /screen -->
+  <div class="home-bar"></div>
+</div><!-- /shell -->
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT — PhantomOS v2 Runtime Engine
+     ══════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ══════════════════════════════
+   CONSTANTS & STATE
+   ══════════════════════════════ */
+const BTC_PRICE    = 97420;
+const SAT_TO_USD   = BTC_PRICE / 1e8;
+const RECIPIENTS   = ['alice@nostr.io','bob.btc','carol.lightning','podcast.stream'];
+
+const OS = {
+  currentView: 'lock',
+  pinEntry:    '',
+  miningActive:true,
+  miningCapacity: 35,
+  payAmount:   '',
+  cpuHistory:  Array(60).fill(0).map(() => 50 + Math.random()*30),
+  blockHeight: 879421,
+  satsEarned:  0,
+  hashrate:    84.2,
+  routingIncome: 420,
+};
+
+/* ══════════════════════════════
+   BACKGROUND CANVAS — Particle Network
+   ══════════════════════════════ */
+(function bgCanvas() {
+  const c = document.getElementById('bg-canvas');
+  const ctx = c.getContext('2d');
+  let W, H;
+  const P = [];
+  const N = 55;
+
+  function resize() {
+    W = c.width  = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x  = Math.random() * W;
+      this.y  = Math.random() * H;
+      this.vx = (Math.random() - .5) * .25;
+      this.vy = (Math.random() - .5) * .25;
+      this.r  = Math.random() * 1.4 + .4;
+      this.a  = Math.random() * .3 + .04;
+      this.color = Math.random() > .65 ? '#7c3aed' : '#00e8c0';
+    }
+    step() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      ctx.globalAlpha = this.a;
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  for (let i=0;i<N;i++) P.push(new Particle());
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+    for (let i=0;i<N;i++) {
+      for (let j=i+1;j<N;j++) {
+        const dx=P[i].x-P[j].x, dy=P[i].y-P[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if (d<120) {
+          ctx.beginPath();
+          ctx.moveTo(P[i].x,P[i].y);
+          ctx.lineTo(P[j].x,P[j].y);
+          ctx.strokeStyle=`rgba(0,232,192,${0.035*(1-d/120)})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    P.forEach(p=>{p.step();p.draw();});
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ══════════════════════════════
+   LOCK SCREEN CANVAS — hex grid
+   ══════════════════════════════ */
+(function lockCanvas() {
+  const c = document.getElementById('lock-canvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let t = 0;
+
+  function resize() {
+    c.width  = c.offsetWidth  || 393;
+    c.height = c.offsetHeight || 852;
+  }
+
+  function hex(ctx, x, y, r, stroke, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = .8;
+    ctx.beginPath();
+    for (let i=0;i<6;i++) {
+      const a = (i/6)*Math.PI*2 - Math.PI/6;
+      i===0 ? ctx.moveTo(x+r*Math.cos(a),y+r*Math.sin(a))
+             : ctx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function frame() {
+    const W = c.width, H = c.height;
+    ctx.clearRect(0,0,W,H);
+    t += 0.008;
+    const R = 36, cols = Math.ceil(W/(R*1.75))+2, rows = Math.ceil(H/(R*1.55))+2;
+    for (let row=0;row<rows;row++) {
+      for (let col=0;col<cols;col++) {
+        const x = col*R*1.75 - R;
+        const y = row*R*1.55 + (col%2)*R*.775 - R;
+        const dist = Math.sqrt((x-W*.3)**2+(y-H*.6)**2);
+        const wave = Math.sin(dist*.012 - t) * .5 + .5;
+        const a = wave * 0.12;
+        hex(ctx, x, y, R*.85, '#00e8c0', a);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  frame();
+})();
+
+/* ══════════════════════════════
+   CLOCK
+   ══════════════════════════════ */
+function tick() {
+  const d = new Date();
+  const t = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const days  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months= ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dateStr = `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+  document.getElementById('sb-clock').textContent = t;
+  document.getElementById('lock-time').textContent = t;
+  document.getElementById('lock-date').textContent = dateStr;
+}
+tick();
+setInterval(tick, 1000);
+
+/* ══════════════════════════════
+   PIN / LOCK
+   ══════════════════════════════ */
+document.getElementById('keypad').addEventListener('click', e => {
+  const btn = e.target.closest('.kkey');
+  if (!btn) return;
+  const k = btn.dataset.k;
+  if (k === 'del') {
+    OS.pinEntry = OS.pinEntry.slice(0,-1);
+  } else if (k === 'bio') {
+    OS.pinEntry = '######';
+    updateDots(); setTimeout(unlock, 350); return;
+  } else if (OS.pinEntry.length < 6) {
+    OS.pinEntry += k;
+  }
+  updateDots();
+  if (OS.pinEntry.length === 6) setTimeout(unlock, 320);
+});
+
+function updateDots() {
+  for (let i=0;i<6;i++) {
+    const d = document.getElementById(`p${i}`);
+    if (d) d.classList.toggle('on', i < OS.pinEntry.length);
+  }
+}
+
+function unlock() {
+  const lock = document.getElementById('lock');
+  lock.style.transition = 'opacity .55s, transform .55s cubic-bezier(0.4,0,0.2,1)';
+  lock.style.opacity = '0'; lock.style.transform = 'scale(1.06)';
+  setTimeout(() => {
+    nav('home');
+    lock.style.opacity=''; lock.style.transform='';
+    OS.pinEntry=''; updateDots();
+    initCharts();
+  }, 480);
+}
+
+/* ══════════════════════════════
+   NAVIGATION
+   ══════════════════════════════ */
+function nav(id) {
+  const prev = document.querySelector('.view.active');
+  const next = document.getElementById(id);
+  if (!next || prev === next) return;
+  if (prev) { prev.classList.remove('active'); }
+  next.classList.add('active','slide-in');
+  setTimeout(()=>next.classList.remove('slide-in'), 450);
+  OS.currentView = id;
+  // Update nav active state
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const nb = document.getElementById(`nav-${id}`);
+  if (nb) nb.classList.add('active');
+  else document.getElementById('nav-home')?.classList.add('active');
+  // Init screen-specific canvases
+  if (id === 'mining') initMiningCanvas();
+  if (id === 'node')   initMempoolCanvas();
+  if (id === 'system') initCpuCanvas();
+}
+
+/* ══════════════════════════════
+   DYNAMIC ISLAND
+   ══════════════════════════════ */
+let islandExpanded = false;
+function toggleIsland() {
+  const island = document.getElementById('island');
+  islandExpanded = !islandExpanded;
+  island.classList.toggle('expanded', islandExpanded);
+}
+// Auto-cycle island text
+const islandMsgs = [
+  '⛏ Mining · 84.2 MH/s · +12 sat/hr',
+  '⚡ Node · Block #879,421 · 24 peers',
+  '🛡 Privacy Score: 98 · PHANTOM',
+  '₿ BTC $97,420 · ▲ +2.4%',
+];
+let islandIdx = 0;
+setInterval(()=>{
+  islandIdx = (islandIdx+1)%islandMsgs.length;
+  document.getElementById('island-text').textContent = islandMsgs[islandIdx];
+}, 5000);
+
+/* ══════════════════════════════
+   HOME BTC CHART (mini sparkline)
+   ══════════════════════════════ */
+function initCharts() {
+  const c = document.getElementById('home-btc-chart');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W=c.offsetWidth||180, H=c.offsetHeight||38;
+  c.width=W; c.height=H;
+  const data = Array(24).fill(0).map((_,i)=> 90000 + Math.sin(i*.4)*3000 + Math.random()*2000);
+  const min=Math.min(...data), max=Math.max(...data);
+  const px=(v)=>(v-min)/(max-min);
+  ctx.clearRect(0,0,W,H);
+  // gradient fill
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'rgba(247,183,49,0.25)');
+  grad.addColorStop(1,'rgba(247,183,49,0)');
+  ctx.beginPath();
+  ctx.moveTo(0,H);
+  data.forEach((v,i)=>{
+    const x=(i/(data.length-1))*W;
+    const y=H-px(v)*H*.85-2;
+    i===0?ctx.lineTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.lineTo(W,H); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+  // line
+  ctx.beginPath();
+  data.forEach((v,i)=>{
+    const x=(i/(data.length-1))*W;
+    const y=H-px(v)*H*.85-2;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle='#f7b731'; ctx.lineWidth=1.5; ctx.lineJoin='round'; ctx.stroke();
+}
+
+/* ══════════════════════════════
+   MINING CANVAS — SHA-256 hash visualizer
+   ══════════════════════════════ */
+let miningAF;
+function initMiningCanvas() {
+  const c = document.getElementById('mining-canvas');
+  if (!c || c._init) return;
+  c._init = true;
+  const ctx = c.getContext('2d');
+  const W = c.offsetWidth||361; const H = 120;
+  c.width=W; c.height=H;
+
+  const bits = Array(W).fill(0).map(()=>({
+    val: Math.random()>.5?1:0,
+    x: 0, speed: .5+Math.random()*2
+  }));
+  let t=0;
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+    t++;
+    // Rolling bits display
+    for (let i=0;i<W;i+=14) {
+      const row = Math.floor(i/14);
+      for (let j=0;j<Math.floor(H/14);j++) {
+        const x=i, y=j*14+4;
+        const bit = (Math.sin(i*0.3+j*0.7+t*0.05)>.1) ? '1':'0';
+        const a = Math.max(0, Math.sin(i*0.05+t*0.02+j*0.3)*.6+.1);
+        ctx.globalAlpha = a;
+        ctx.fillStyle = OS.miningActive ? '#f7b731' : '#3d6862';
+        ctx.font = '9px "JetBrains Mono"';
+        ctx.fillText(bit, x, y);
+        ctx.globalAlpha=1;
+      }
+    }
+    // Hash pulse overlay
+    if (OS.miningActive) {
+      const x0=0, y0=H/2;
+      ctx.beginPath();
+      ctx.moveTo(x0,y0);
+      for (let i=0;i<W;i++) {
+        const y = y0 + Math.sin(i*.08+t*.15)*18*Math.random().toFixed(2);
+        ctx.lineTo(i,y);
+      }
+      ctx.strokeStyle='rgba(247,183,49,0.2)'; ctx.lineWidth=1; ctx.stroke();
+    }
+    miningAF = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ══════════════════════════════
+   MEMPOOL CANVAS — Fee histogram
+   ══════════════════════════════ */
+function initMempoolCanvas() {
+  const c = document.getElementById('mempool-canvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W=c.offsetWidth||361, H=100;
+  c.width=W; c.height=H;
+
+  const bands = [
+    {fee:'1-2',   count:8400, color:'#10b981'},
+    {fee:'3-5',   count:12100,color:'#3b82f6'},
+    {fee:'6-10',  count:18700,color:'#7c3aed'},
+    {fee:'11-20', count:24800,color:'#00e8c0'},
+    {fee:'21-50', count:31200,color:'#f7b731'},
+    {fee:'51-100',count:14400,color:'#ff8c00'},
+    {fee:'>100',  count:6700, color:'#ff3c6e'},
+  ];
+
+  const max = Math.max(...bands.map(b=>b.count));
+  ctx.clearRect(0,0,W,H);
+  const barW = Math.floor(W/bands.length)-4;
+
+  bands.forEach((b,i)=>{
+    const bh = (b.count/max)*(H-18);
+    const x  = i*(barW+4)+2;
+    const y  = H-bh-16;
+    // gradient bar
+    const grad=ctx.createLinearGradient(0,y,0,H-16);
+    grad.addColorStop(0,b.color);
+    grad.addColorStop(1,b.color+'44');
+    ctx.fillStyle=grad;
+    ctx.beginPath();
+    ctx.roundRect(x,y,barW,bh,3);
+    ctx.fill();
+    // label
+    ctx.fillStyle='rgba(61,104,98,0.9)';
+    ctx.font='7px JetBrains Mono';
+    ctx.textAlign='center';
+    ctx.fillText(b.fee, x+barW/2, H-4);
+    ctx.textAlign='left';
+  });
+  // x-axis label
+  ctx.fillStyle='rgba(61,104,98,0.6)';
+  ctx.font='7px JetBrains Mono';
+  ctx.textAlign='center';
+  ctx.fillText('sat/vB', W/2, 10);
+  ctx.textAlign='left';
+}
+
+/* ══════════════════════════════
+   CPU CANVAS — Rolling waveform
+   ══════════════════════════════ */
+let cpuAF;
+function initCpuCanvas() {
+  const c = document.getElementById('cpu-canvas');
+  if (!c || c._init) return;
+  c._init=true;
+  const ctx = c.getContext('2d');
+  const W=c.offsetWidth||361, H=90;
+  c.width=W; c.height=H;
+
+  function frame() {
+    // shift history
+    OS.cpuHistory.push(35 + Math.random()*40 + (OS.miningActive?15:0));
+    OS.cpuHistory.shift();
+    ctx.clearRect(0,0,W,H);
+    // gradient fill
+    const grad=ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'rgba(247,183,49,0.35)');
+    grad.addColorStop(1,'rgba(247,183,49,0)');
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    OS.cpuHistory.forEach((v,i)=>{
+      const x=(i/(OS.cpuHistory.length-1))*W;
+      const y=H-((v/100)*(H-8))-4;
+      i===0?ctx.lineTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.lineTo(W,H); ctx.closePath();
+    ctx.fillStyle=grad; ctx.fill();
+    // line
+    ctx.beginPath();
+    OS.cpuHistory.forEach((v,i)=>{
+      const x=(i/(OS.cpuHistory.length-1))*W;
+      const y=H-((v/100)*(H-8))-4;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle='#f7b731'; ctx.lineWidth=1.5; ctx.lineJoin='round'; ctx.stroke();
+    cpuAF=setTimeout(()=>requestAnimationFrame(frame), 800);
+  }
+  frame();
+}
+
+/* ══════════════════════════════
+   MINING CONTROL
+   ══════════════════════════════ */
+let miningOn = true;
+
+function toggleMining() {
+  miningOn = !miningOn;
+  OS.miningActive = miningOn;
+  const btn = document.getElementById('mining-toggle-btn');
+  if (btn) btn.textContent = miningOn ? '⏸' : '▶';
+  document.getElementById('hashrate-display').textContent = miningOn ? `${OS.hashrate.toFixed(1)} MH/s` : 'PAUSED';
+  updateEarnings();
+  logStratum(miningOn ? '▶ Mining resumed' : '⏸ Mining paused by user');
+}
+
+function selectPool(el) {
+  document.querySelectorAll('.pool-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Slider
+const track = document.getElementById('slider-track');
+const fill  = document.getElementById('slider-fill');
+const thumb = document.getElementById('slider-thumb');
+
+let dragging = false;
+if (track) {
+  track.addEventListener('mousedown', startDrag);
+  track.addEventListener('touchstart', startDrag, {passive:true});
+  document.addEventListener('mousemove', doDrag);
+  document.addEventListener('touchmove', doDrag, {passive:true});
+  document.addEventListener('mouseup', ()=>dragging=false);
+  document.addEventListener('touchend', ()=>dragging=false);
+}
+
+function startDrag(e) { dragging=true; doDrag(e); }
+function doDrag(e) {
+  if (!dragging) return;
+  const rect = track.getBoundingClientRect();
+  const clientX = e.touches?.[0]?.clientX ?? e.clientX;
+  let pct = Math.max(0, Math.min(100, ((clientX-rect.left)/rect.width)*100));
+  setCapacity(Math.round(pct));
+}
+
+function setCapacity(pct) {
+  OS.miningCapacity = pct;
+  if (fill)  fill.style.width = pct+'%';
+  if (thumb) thumb.style.left = pct+'%';
+  document.getElementById('capacity-pct').textContent = pct+'%';
+  OS.hashrate = (pct/100)*242;
+  document.getElementById('hashrate-display').textContent = OS.hashrate.toFixed(1)+' MH/s';
+  document.getElementById('home-hashrate').textContent   = OS.hashrate.toFixed(1)+' MH/s';
+  updateEarnings(pct);
+  updateThermals(pct);
+}
+
+function updateEarnings(pct=OS.miningCapacity) {
+  if (!miningOn) { ['earn-hr','earn-day','earn-mo','earn-usd-hr','earn-usd-day','earn-usd-mo'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='0'; }); return; }
+  const satsHr = Math.round((pct/100)*34);
+  const satsDy = satsHr*24, satsMo = satsDy*30;
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('earn-hr', satsHr);
+  set('earn-day', satsDy.toLocaleString());
+  set('earn-mo', satsMo.toLocaleString());
+  set('earn-usd-hr', '$'+(satsHr*SAT_TO_USD).toFixed(4));
+  set('earn-usd-day','$'+(satsDy*SAT_TO_USD).toFixed(3));
+  set('earn-usd-mo', '$'+(satsMo*SAT_TO_USD).toFixed(2));
+  const el=document.getElementById('home-earn'); if(el) el.textContent=`+${satsHr} sat/hr`;
+}
+
+function updateThermals(pct) {
+  const base = 30 + pct*0.42;
+  const setT=(id,barId,temp,max,col)=>{
+    const el=document.getElementById(id), bar=document.getElementById(barId);
+    if (el) { el.textContent=Math.round(temp)+'°C'; el.style.color=temp>70?'var(--plasma)':temp>55?'var(--amber)':'var(--green)'; }
+    if (bar) { bar.style.width=(temp/max*100)+'%'; bar.style.background=temp>70?'var(--plasma)':temp>55?`linear-gradient(90deg,var(--green),var(--amber))`:'var(--green)'; }
+  };
+  setT('thermal-cpu','thermal-cpu-bar', base+8, 100, '');
+  setT('thermal-gpu','thermal-gpu-bar', base+2, 100, '');
+  setT('thermal-bat','thermal-bat-bar', 28+pct*.07, 60, '');
+  setT('thermal-cha','thermal-cha-bar', 30+pct*.12, 80, '');
+}
+
+function logStratum(msg) {
+  const log = document.getElementById('stratum-log');
+  if (!log) return;
+  const line = document.createElement('div');
+  const color = msg.includes('▶')||msg.includes('accepted')||msg.includes('found') ? 'var(--green)'
+              : msg.includes('⏸') ? 'var(--amber)' : 'var(--cipher)';
+  line.innerHTML = `<span style="color:${color}">${msg}</span>`;
+  log.appendChild(line);
+  if (log.children.length > 8) log.removeChild(log.firstChild);
+  log.scrollTop = log.scrollHeight;
+}
+
+/* ══════════════════════════════
+   NODE — BLOCK STREAM SIMULATION
+   ══════════════════════════════ */
+function addNewBlock() {
+  OS.blockHeight++;
+  const el = document.getElementById('home-block');
+  if (el) { el.textContent='#'+OS.blockHeight.toLocaleString(); }
+  const nh = document.getElementById('node-height');
+  if (nh) { nh.textContent='#'+OS.blockHeight.toLocaleString(); }
+
+  const row = document.getElementById('block-row');
+  if (!row) return;
+  const txs = (2400+Math.floor(Math.random()*1200)).toLocaleString();
+  const size = (1.2+Math.random()*.9).toFixed(1);
+  const item = document.createElement('div');
+  item.className='block-item new-block';
+  item.innerHTML=`<div class="block-num">${OS.blockHeight.toLocaleString()}</div><div class="block-txs">${txs} tx</div><div class="block-size">${size} MB</div>`;
+  row.insertBefore(item, row.firstChild);
+  if (row.children.length > 6) row.removeChild(row.lastChild);
+
+  // Notification
+  addNotif('🔗', 'BITCOIN NODE', `Block #${OS.blockHeight.toLocaleString()} · ${txs} txs · ${size} MB`);
+}
+
+/* ══════════════════════════════
+   SYSTEM METERS — Live update
+   ══════════════════════════════ */
+function updateSystemMeters() {
+  const miningLoad = OS.miningActive ? OS.miningCapacity*0.55 : 0;
+  const cpu  = Math.round(20 + miningLoad + Math.random()*15);
+  const ram  = Math.round(35 + Math.random()*18);
+  const temp = Math.round(35 + (cpu*.35));
+  ['cpu','ram','temp'].forEach((k,i)=>{
+    const vals=[cpu,ram,temp], labels=[cpu+'%',ram+'%',temp+'°C'];
+    const bar=document.getElementById(`${k}-bar`), val=document.getElementById(`${k}-val`);
+    const sysEl=document.getElementById(`sys-${k}`);
+    if (bar) bar.style.width=vals[i]+'%';
+    if (val) val.textContent=labels[i];
+    if (sysEl) sysEl.textContent=labels[i];
+  });
+  // Process miner CPU
+  const p1=document.getElementById('p1-cpu');
+  if (p1) p1.textContent=Math.round(miningLoad*.9)+'%';
+}
+
+/* ══════════════════════════════
+   PAYMENT MODAL
+   ══════════════════════════════ */
+function openPay() {
+  OS.payAmount='';
+  document.getElementById('pay-to').textContent = RECIPIENTS[Math.floor(Math.random()*RECIPIENTS.length)];
+  updatePayDisplay();
+  document.getElementById('pay-modal').classList.add('open');
+}
+function closePay() { document.getElementById('pay-modal').classList.remove('open'); }
+
+function nk(k) {
+  if (k==='d')  OS.payAmount = OS.payAmount.slice(0,-1);
+  else if (k==='.' && OS.payAmount.includes('.')) return;
+  else if (OS.payAmount.length<10) OS.payAmount += k;
+  updatePayDisplay();
+}
+
+function updatePayDisplay() {
+  const sats=parseFloat(OS.payAmount)||0;
+  document.getElementById('pay-display').textContent = OS.payAmount||'0';
+  document.getElementById('pay-sub').textContent = `sats · ≈ $${(sats*SAT_TO_USD).toFixed(4)} USD`;
+}
+
+function sendPayment() {
+  const sats=parseFloat(OS.payAmount)||0;
+  if (sats<1) return;
+  closePay();
+  setTimeout(()=>{
+    const over=document.getElementById('success-overlay');
+    document.getElementById('success-detail').innerHTML=
+      `${sats.toLocaleString()} sats · $${(sats*SAT_TO_USD).toFixed(4)}<br>Route: ACINQ → Breez → Dest<br>3 hops · ${Math.ceil(sats*.002)} sat fee · ${180+Math.floor(Math.random()*200)}ms`;
+    over.classList.add('show');
+    setTimeout(()=>over.classList.remove('show'),3500);
+  },220);
+}
+
+/* ══════════════════════════════
+   NOTIFICATIONS
+   ══════════════════════════════ */
+function toggleNotif() {
+  document.getElementById('notif-drawer').classList.toggle('open');
+}
+function closeNotif() {
+  document.getElementById('notif-drawer').classList.remove('open');
+  const badge=document.querySelector('#nav-notif .nav-badge');
+  if (badge) badge.textContent='0';
+}
+
+function addNotif(icon, app, text) {
+  const list=document.getElementById('notif-list');
+  if (!list) return;
+  const item=document.createElement('div');
+  item.className='notif-item';
+  const bg = icon==='⚡'?'var(--cipher-dim)':icon==='⛏'?'var(--amber-dim)':icon==='🔗'?'var(--green-dim)':'var(--violet-dim)';
+  item.innerHTML=`<div class="notif-ico" style="background:${bg}">${icon}</div><div class="notif-body"><div class="notif-app">${app}</div><div class="notif-text">${text}</div><div class="notif-time">just now</div></div>`;
+  list.insertBefore(item, list.firstChild);
+  if (list.children.length>10) list.removeChild(list.lastChild);
+  const badge=document.querySelector('#nav-notif .nav-badge');
+  if (badge) badge.textContent=Math.min(9,parseInt(badge.textContent||0)+1);
+}
+
+/* ══════════════════════════════
+   ZAP (Feed)
+   ══════════════════════════════ */
+function zap(btn, amount) {
+  btn.classList.add('zapped','zap-anim');
+  const span=btn.querySelector('span');
+  const cur=parseFloat((span.textContent||'0').replace('k',''))*1000;
+  setTimeout(()=>{
+    btn.classList.remove('zap-anim');
+    const nv=cur+parseInt(amount);
+    span.textContent=nv>=1000?(nv/1000).toFixed(1)+'k':nv;
+  },450);
+}
+
+/* ══════════════════════════════
+   TOGGLE SWITCH
+   ══════════════════════════════ */
+function toggleThis(el) { el.classList.toggle('on'); }
+
+/* ══════════════════════════════
+   APP STORE INSTALL
+   ══════════════════════════════ */
+function installApp(btn) {
+  btn.textContent='⟳'; btn.style.color='var(--cipher)';
+  setTimeout(()=>{
+    btn.textContent='✓ INSTALLED';
+    btn.classList.add('got');
+  },1400);
+}
+
+/* ══════════════════════════════
+   SIMULATION LOOPS
+   ══════════════════════════════ */
+
+// System meters — every 2s
+setInterval(updateSystemMeters, 2000);
+
+// Mining hashrate jitter — every 3s
+setInterval(()=>{
+  if (!miningOn) return;
+  OS.hashrate += (Math.random()-.5)*4;
+  OS.hashrate = Math.max(0, Math.min(242*(OS.miningCapacity/100)+10, OS.hashrate));
+  const el=document.getElementById('hashrate-display');
+  if (el) el.textContent=OS.hashrate.toFixed(1)+' MH/s';
+  const hh=document.getElementById('home-hashrate');
+  if (hh) hh.textContent=OS.hashrate.toFixed(1)+' MH/s';
+  logStratum(`→ New job #${Math.random().toString(36).slice(2,6)} · share submitted · accepted`);
+}, 3200);
+
+// BTC price simulation — every 5s
+setInterval(()=>{
+  const delta = (Math.random()-.48)*80;
+  const newPrice = Math.max(90000, BTC_PRICE + Math.round(delta));
+  const el=document.getElementById('home-btc-price');
+  if (el) el.textContent='$'+newPrice.toLocaleString();
+}, 5000);
+
+// New block — every 90s (sim)
+setInterval(addNewBlock, 90000);
+
+// Routing income — every 20s
+setInterval(()=>{
+  const earned = Math.floor(Math.random()*15)+1;
+  OS.routingIncome += earned;
+  addNotif('⚡','LIGHTNING ROUTER',`Routing fee +${earned} sats · channel ACINQ`);
+}, 20000);
+
+// Mining payout — every 45s
+setInterval(()=>{
+  if (!miningOn) return;
+  const sats=Math.floor(OS.hashrate*.15+Math.random()*5);
+  addNotif('⛏','OCEAN POOL',`Share accepted · +${sats} sats estimated`);
+}, 45000);
+
+/* ══════════════════════════════
+   ENTRANCE ANIMATION
+   ══════════════════════════════ */
+window.addEventListener('DOMContentLoaded', ()=>{
+  const shell=document.getElementById('shell');
+  shell.style.opacity='0';
+  shell.style.transform='translate(-50%,-46%) scale(0.95)';
+  shell.style.transition='opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    shell.style.opacity='1';
+    shell.style.transform='translate(-50%,-50%) scale(1)';
+  }));
+});
+</script>
+</body>
+</html>
